@@ -1,0 +1,28 @@
+# A local clone of OpenEnv (see tools/demo_echo_session.py)
+OpenEnv/
+
+# Video recordings are not tracked
+*.mov
+*.mp4
+
+# Trained LoRA adapters (45 MB each; kept on disk, not in git)
+*.safetensors
+
+# Experiment files that stay on the machine that ran them
+train_texts.jsonl.gz
+rfc-013/trial/lists/queue.pid
+rfc-013/trial/lists/output/
+
+# Generated exports (PDF and PNGs of each deck)
+deliverables/*/export/
+
+# OS / editor / tooling
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# The lock file is the experiment's pin: tracked even where a global ignore hides *.lock
+!uv.lock

@@ -1,0 +1,339 @@
+{
+  "snapshot": "2026-09-14",
+  "source": "https://huggingface.co/api/spaces?filter=openenv (expand runtime, sdk, createdAt, author, cardData)",
+  "total": 4668,
+  "owners": 3628,
+  "stages": {
+    "SLEEPING": 4024,
+    "RUNTIME_ERROR": 375,
+    "PAUSED": 92,
+    "BUILD_ERROR": 89,
+    "RUNNING": 85,
+    "BUILDING": 2,
+    "CONFIG_ERROR": 1
+  },
+  "stage_share_pct": {
+    "SLEEPING": 86.2,
+    "RUNTIME_ERROR": 8.0,
+    "PAUSED": 2.0,
+    "BUILD_ERROR": 1.9,
+    "RUNNING": 1.8,
+    "BUILDING": 0.0,
+    "CONFIG_ERROR": 0.0
+  },
+  "broken": {
+    "stages": [
+      "BUILD_ERROR",
+      "CONFIG_ERROR",
+      "RUNTIME_ERROR"
+    ],
+    "count": 465,
+    "pct": 10.0
+  },
+  "sdk": {
+    "docker": 4611,
+    "gradio": 46,
+    "streamlit": 5,
+    "static": 5,
+    "null": 1
+  },
+  "created_per_month": {
+    "2025-10": 10,
+    "2025-11": 27,
+    "2025-12": 10,
+    "2026-01": 35,
+    "2026-02": 32,
+    "2026-03": 755,
+    "2026-04": 3741,
+    "2026-05": 19,
+    "2026-06": 16,
+    "2026-07": 11,
+    "2026-08": 3,
+    "2026-09": 9
+  },
+  "mar_apr_2026": {
+    "count": 4496,
+    "pct": 96.3
+  },
+  "round1": {
+    "window": [
+      "2026-03-25",
+      "2026-04-08"
+    ],
+    "count": 3176,
+    "pct": 68.0
+  },
+  "peak_day": {
+    "date": "2026-04-08",
+    "count": 1073
+  },
+  "created_per_day_chart_window": [
+    {
+      "date": "2026-03-01",
+      "count": 0
+    },
+    {
+      "date": "2026-03-02",
+      "count": 0
+    },
+    {
+      "date": "2026-03-03",
+      "count": 0
+    },
+    {
+      "date": "2026-03-04",
+      "count": 2
+    },
+    {
+      "date": "2026-03-05",
+      "count": 0
+    },
+    {
+      "date": "2026-03-06",
+      "count": 1
+    },
+    {
+      "date": "2026-03-07",
+      "count": 33
+    },
+    {
+      "date": "2026-03-08",
+      "count": 67
+    },
+    {
+      "date": "2026-03-09",
+      "count": 1
+    },
+    {
+      "date": "2026-03-10",
+      "count": 1
+    },
+    {
+      "date": "2026-03-11",
+      "count": 0
+    },
+    {
+      "date": "2026-03-12",
+      "count": 1
+    },
+    {
+      "date": "2026-03-13",
+      "count": 6
+    },
+    {
+      "date": "2026-03-14",
+      "count": 0
+    },
+    {
+      "date": "2026-03-15",
+      "count": 0
+    },
+    {
+      "date": "2026-03-16",
+      "count": 1
+    },
+    {
+      "date": "2026-03-17",
+      "count": 2
+    },
+    {
+      "date": "2026-03-18",
+      "count": 1
+    },
+    {
+      "date": "2026-03-19",
+      "count": 1
+    },
+    {
+      "date": "2026-03-20",
+      "count": 1
+    },
+    {
+      "date": "2026-03-21",
+      "count": 5
+    },
+    {
+      "date": "2026-03-22",
+      "count": 8
+    },
+    {
+      "date": "2026-03-23",
+      "count": 8
+    },
+    {
+      "date": "2026-03-24",
+      "count": 20
+    },
+    {
+      "date": "2026-03-25",
+      "count": 27
+    },
+    {
+      "date": "2026-03-26",
+      "count": 58
+    },
+    {
+      "date": "2026-03-27",
+      "count": 66
+    },
+    {
+      "date": "2026-03-28",
+      "count": 128
+    },
+    {
+      "date": "2026-03-29",
+      "count": 122
+    },
+    {
+      "date": "2026-03-30",
+      "count": 112
+    },
+    {
+      "date": "2026-03-31",
+      "count": 83
+    },
+    {
+      "date": "2026-04-01",
+      "count": 88
+    },
+    {
+      "date": "2026-04-02",
+      "count": 93
+    },
+    {
+      "date": "2026-04-03",
+      "count": 154
+    },
+    {
+      "date": "2026-04-04",
+      "count": 210
+    },
+    {
+      "date": "2026-04-05",
+      "count": 226
+    },
+    {
+      "date": "2026-04-06",
+      "count": 245
+    },
+    {
+      "date": "2026-04-07",
+      "count": 491
+    },
+    {
+      "date": "2026-04-08",
+      "count": 1073
+    },
+    {
+      "date": "2026-04-09",
+      "count": 67
+    },
+    {
+      "date": "2026-04-10",
+      "count": 88
+    },
+    {
+      "date": "2026-04-11",
+      "count": 207
+    },
+    {
+      "date": "2026-04-12",
+      "count": 332
+    },
+    {
+      "date": "2026-04-13",
+      "count": 4
+    },
+    {
+      "date": "2026-04-14",
+      "count": 4
+    },
+    {
+      "date": "2026-04-15",
+      "count": 0
+    },
+    {
+      "date": "2026-04-16",
+      "count": 0
+    },
+    {
+      "date": "2026-04-17",
+      "count": 3
+    },
+    {
+      "date": "2026-04-18",
+      "count": 1
+    },
+    {
+      "date": "2026-04-19",
+      "count": 4
+    },
+    {
+      "date": "2026-04-20",
+      "count": 5
+    },
+    {
+      "date": "2026-04-21",
+      "count": 11
+    },
+    {
+      "date": "2026-04-22",
+      "count": 21
+    },
+    {
+      "date": "2026-04-23",
+      "count": 20
+    },
+    {
+      "date": "2026-04-24",
+      "count": 33
+    },
+    {
+      "date": "2026-04-25",
+      "count": 205
+    },
+    {
+      "date": "2026-04-26",
+      "count": 149
+    },
+    {
+      "date": "2026-04-27",
+      "count": 2
+    },
+    {
+      "date": "2026-04-28",
+      "count": 0
+    },
+    {
+      "date": "2026-04-29",
+      "count": 5
+    },
+    {
+      "date": "2026-04-30",
+      "count": 0
+    }
+  ],
+  "licenses_from_card_metadata": {
+    "none": 3895,
+    "mit": 588,
+    "apache-2.0": 138,
+    "bsd-3-clause": 40,
+    "other": 6,
+    "bsd-3-clause-clear": 1
+  },
+  "no_license_in_metadata": {
+    "count": 3895,
+    "pct": 83.4
+  },
+  "official_openenv_org": {
+    "count": 13,
+    "running": [
+      "openenv/atari_env",
+      "openenv/chat_env",
+      "openenv/coding_env",
+      "openenv/echo_env",
+      "openenv/repl_env-0.2.2",
+      "openenv/wordle"
+    ]
+  }
+}

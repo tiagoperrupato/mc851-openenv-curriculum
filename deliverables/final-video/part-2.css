@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Final class video: part 2 styles (slides 10-17)
+   --------------------------------------------------------------------------
+   Classes for slides 10-17, with the prefix `p2-`, using the tokens of theme.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   10 · The experiment
+   -------------------------------------------------------------------------- */
+
+.p2-setup { margin-top: 20px; }
+
+.p2-vs { display: flex; align-items: center; gap: 30px; margin-top: 70px; }
+.p2-vs .card { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: baseline; padding: 24px 32px; min-width: 520px; }
+.p2-vs .o { font-family: var(--mono); font-size: 30px; color: var(--ember); }
+.p2-vs b { font-size: 40px; }
+.p2-vs small { grid-column: 2; font-size: 24px; color: var(--muted); }
+.p2-vs .x { font-family: var(--mono); font-size: 44px; color: var(--dim); }
+.p2-vs .out { margin-left: 20px; font-family: var(--mono); font-size: 24px; color: var(--dim); }
+
+.p2-nums { display: flex; gap: 110px; margin-top: 120px; }
+.p2-nums .stat .num { font-size: 96px; }
+.p2-nums .stat .label { max-width: 480px; }
+
+/* --------------------------------------------------------------------------
+   11 · Two measures of equal cost, fixed before the runs
+   -------------------------------------------------------------------------- */
+
+.p2-measures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+.p2-measures .card { padding: 30px 40px; }
+.p2-measures b { display: block; font-family: var(--mono); font-size: 30px; color: var(--ember); }
+.reveal .p2-measures p { margin: 8px 0 12px; font-size: 44px; font-weight: 600; }
+.p2-measures small { display: block; font-size: 24px; line-height: 1.4; color: var(--muted); }
+.reveal .p2-why { max-width: 1700px; margin-top: 10px; font-size: 32px; color: var(--muted); }
+.p2-fixed { display: grid; grid-template-columns: 260px 1fr; gap: 50px; align-items: center; margin-top: 60px; padding: 34px 44px; }
+.p2-fixed .when span { display: block; font-family: var(--mono); font-size: 56px; color: var(--ember); }
+.p2-fixed .when small { font-size: 22px; color: var(--muted); }
+.p2-fixed h4 { margin: 0 0 14px; }
+.p2-fixed .guess { display: flex; gap: 60px; font-size: 26px; color: var(--muted); white-space: nowrap; }
+.p2-fixed .guess b { margin-right: 8px; font-size: 52px; color: var(--text); }
+
+/* --------------------------------------------------------------------------
+   12 · Pilot and trial: bars that diverge from zero (scale: 20 points = half)
+   -------------------------------------------------------------------------- */
+
+.p2-trial { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 16px; }
+.reveal .p2-trial h3 { font-size: 34px; min-height: 80px; }
+
+.p2-div { display: grid; gap: 12px; margin-top: 18px; }
+.p2-div .r { display: grid; grid-template-columns: 250px 1fr 110px; align-items: center; gap: 18px; font-size: 24px; }
+.p2-div .l { color: var(--muted); }
+.p2-div .t { position: relative; height: 30px; border-radius: 8px; background: var(--panel-2); }
+.p2-div .t::after { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 2px; background: var(--line-strong); }
+.p2-div .t i { position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--v) * 2.5%); border-radius: 0 8px 8px 0; background: linear-gradient(90deg, var(--ember-deep), var(--ember)); }
+.p2-div .neg .t i { left: auto; right: 50%; border-radius: 8px 0 0 8px; background: #6b7385; }
+.p2-div .v { font-family: var(--mono); text-align: right; }
+.p2-div .neg .v { color: var(--muted); }
+.p2-div .soft:not(.soft + .soft) { margin-top: 14px; }
+
+.reveal .p2-note { margin: 14px 0 0; font-family: var(--mono); font-size: 19px; color: var(--dim); }
+
+.p2-take {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 20px 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 74, 17, 0.4);
+  background: linear-gradient(90deg, rgba(255, 74, 17, 0.14), rgba(255, 74, 17, 0.04));
+  font-size: 34px;
+}
+.p2-take span { color: var(--ember); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   13 · The reference experiment
+   -------------------------------------------------------------------------- */
+
+.p2-res { gap: 110px; margin-top: 16px; }
+.p2-res .stat .num { font-size: 88px; white-space: nowrap; }
+.p2-res .stat .label { max-width: 420px; }
+.p2-was { display: block; margin-top: 10px; font-family: var(--mono); font-size: 21px; color: var(--dim); }
+
+.p2-ref { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 70px; }
+.p2-ref .bars { margin-top: 16px; }
+.p2-ref .bar { grid-template-columns: 170px 1fr 110px; font-size: 24px; }
+.p2-ref .bar .track { height: 26px; }
+.p2-seeds { gap: 12px; }
+
+/* --------------------------------------------------------------------------
+   14 · The staircase (data: tools/final_charts.py)
+   -------------------------------------------------------------------------- */
+
+.p2-stairs { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 20px; }
+.p2-stair h3 { margin-bottom: 18px; }
+.p2-stair .plot { display: grid; grid-template-columns: 30px 72px 1fr; gap: 0 12px; }
+.p2-stair .ytitle { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-family: var(--mono); font-size: 20px; color: var(--muted); }
+.p2-stair .yticks { position: relative; height: 460px; }
+.p2-stair .yticks span { position: absolute; right: 0; bottom: calc(var(--t) * 4%); transform: translateY(50%); font-family: var(--mono); font-size: 20px; color: var(--muted); }
+.p2-stair .bars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; align-items: end; height: 460px; border-bottom: 2px solid var(--line-strong); border-left: 2px solid var(--line-strong); background: repeating-linear-gradient(to top, transparent 0 calc(40% - 1px), var(--line) calc(40% - 1px) 40%); }
+.p2-stair .xtitle { margin: 46px 0 0 114px; text-align: center; font-family: var(--mono); font-size: 20px; color: var(--muted); }
+.p2-stair .c { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 100%; }
+.p2-stair i { display: block; width: 44%; height: calc(var(--v) * 4%); border-radius: 6px 6px 0 0; }
+.p2-stair i.a { background: #4a5163; }
+.p2-stair i.b { background: var(--muted); }
+.p2-stair.hi i.b { background: linear-gradient(180deg, var(--ember), var(--ember-deep)); }
+.p2-stair .c span { position: absolute; bottom: -38px; font-family: var(--mono); font-size: 22px; color: var(--muted); }
+.p2-legend { display: flex; flex-wrap: wrap; gap: 12px 34px; margin-top: 26px; font-family: var(--mono); font-size: 21px; color: var(--muted); white-space: nowrap; }
+.p2-legend .note { flex-basis: 100%; color: var(--dim); }
+.p2-legend i { display: inline-block; width: 18px; height: 18px; margin-right: 10px; border-radius: 4px; vertical-align: -2px; }
+.p2-legend .a { background: #4a5163; }
+.p2-legend .b { background: var(--ember); }
+
+/* --------------------------------------------------------------------------
+   15 · Before and after (reuses the terminal of slide 1)
+   -------------------------------------------------------------------------- */
+
+.p2-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 10px; }
+.reveal .p2-ba .p1-hook pre { font-size: 23px; }
+.p2-got { margin-top: 16px; font-family: var(--mono); font-size: 52px; line-height: 1; }
+.p2-got.bad { color: var(--p1-wrong); }
+.p2-got.ok { color: var(--p1-merged); }
+.p2-got small { display: inline-block; margin-left: 24px; font-size: 21px; color: var(--muted); vertical-align: middle; }
+
+.p2-flip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 60px; margin-top: 40px; font-size: 28px; }
+.p2-flip b { margin-right: 14px; font-family: var(--mono); font-size: 56px; font-weight: 500; color: var(--ember); }
+.p2-flip small { flex-basis: 100%; font-family: var(--mono); font-size: 20px; color: var(--dim); }
+
+/* --------------------------------------------------------------------------
+   16 · What we take from this
+   -------------------------------------------------------------------------- */
+
+.p2-end { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 50px; }
+.p2-end .facts li { font-size: 34px; margin-bottom: 30px; }
+.p2-end .facts small { display: block; margin-top: 8px; font-family: var(--mono); font-size: 22px; color: var(--dim); }
+.p2-open .r { display: grid; grid-template-columns: 190px 1fr auto; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.p2-open .n { font-family: var(--mono); font-size: 22px; color: var(--ember-soft); }
+.p2-open .t { font-size: 26px; line-height: 1.25; }
+.p2-open .t small { display: block; margin-top: 4px; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+.p2-open .p1-st { font-size: 19px; }
+
+/* --------------------------------------------------------------------------
+   17 · Thanks
+   -------------------------------------------------------------------------- */
+
+.reveal .p2-thanks h2 { font-size: 150px; margin: 40px 0 24px; }
+.p2-thanks .people { font-size: 36px; color: var(--muted); }
+.p2-thanks .people b { color: var(--text); font-weight: 600; }
+.reveal .p2-links { list-style: none; padding: 0; margin-top: 80px; }
+.p2-links li { display: grid; grid-template-columns: 420px 1fr; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.p2-links span { font-size: 28px; color: var(--muted); }
+.p2-links a { font-family: var(--mono); font-size: 28px; }

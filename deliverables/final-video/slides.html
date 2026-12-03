@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum learning no OpenEnv: vídeo final</title>
+<!--
+  Final class video deck.
+  - On-screen text is Portuguese; markup, classes and comments are English.
+  - theme.css and deck.js are unchanged copies of deliverables/overview-video/.
+  - Part 1 (slides 1-9): part-1.css, part-1.js. Part 2 (slides 10-17):
+    part-2.css, part-2.js, and the sections with class "p2".
+  - Record from disk in Chrome's own full screen (View > Enter Full Screen),
+    zoom 100%. Every external link opens in a new tab.
+-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="part-1.css">
+<link rel="stylesheet" href="part-2.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ======================= Part 1 · Tiago (slides 1-9) ======================= -->
+
+<!-- 1 · Cover and the opening question -->
+<section class="cover p1-cover">
+  <div>
+    <div class="eyebrow">MC851-A · Projeto em Computação I · 2s2026</div>
+    <h1>Curriculum learning no OpenEnv</h1>
+    <div class="title-sub">Que exercício treinar agora?</div>
+    <div class="people"><b>Tiago Perrupato</b> e <b>Matheus Scatolin</b><span class="affil">Instituto de Computação · UNICAMP</span></div>
+    <div class="p1-parts">
+      <span class="chip"><b>Parte 1 · Tiago</b> o OpenEnv e a nossa proposta</span>
+      <span class="chip"><b>Parte 2 · Matheus</b> o experimento e os resultados</span>
+    </div>
+  </div>
+  <div>
+    <div class="p1-hook-h"><b>Llama 3.2 · 1 bilhão de parâmetros</b> · antes do treino</div>
+    <div class="term p1-hook">
+      <div class="term-bar"><i></i><i></i><i></i><span>questão de teste · nível 5</span></div>
+<pre><code><span class="q">389 - 971 + 489 + 896 + 226 =</span>
+<span class="fragment out">
+389 - 971 = -582
+<span class="bad">-582 + 489 = -193</span><span class="why">✗ seria -93</span>
+-193 + 896 = 703
+703 + 226 = 929
+
+The final answer is: 929</span></code></pre>
+    </div>
+    <div class="p1-verdict fragment"><span class="got">929 ✗</span><span class="right">certo: 1029</span></div>
+    <p class="p1-note">questão de teste real, escolhida por uma regra fixa</p>
+  </div>
+</section>
+
+<!-- 2 · What OpenEnv is -->
+<section>
+  <div class="eyebrow">O sistema</div>
+  <h2>O que é o OpenEnv</h2>
+  <div class="p1-what">
+    <figure><div class="board" data-sketch="p1Loop"></div></figure>
+    <ul class="p1-points">
+      <li class="fragment"><code>reset</code> · <code>step</code> · <code>state</code>: a mesma interface para todo ambiente</li>
+      <li class="fragment">a recompensa é calculada dentro do ambiente</li>
+      <li class="fragment">criado pela Hugging Face e pela Meta · software livre (BSD-3)</li>
+      <li class="fragment">desde outubro de 2026: um projeto da Linux Foundation</li>
+    </ul>
+  </div>
+  <div class="footnote">Fontes: github.com/openenv/OpenEnv (README, LICENSE, GOVERNANCE.md, TECHNICAL_CHARTER.md) · consultado em 29/11/2026</div>
+</section>
+
+<!-- 3 · The environment we trained on -->
+<section>
+  <div class="eyebrow">O sistema no projeto</div>
+  <h2>O ambiente que usamos</h2>
+  <div class="p1-env">
+    <div>
+      <div class="p1-stairs">
+        <div class="s on" style="--i:0"><span>0</span></div>
+        <div class="s" style="--i:1"><span>1</span></div>
+        <div class="s" style="--i:2"><span>2</span></div>
+        <div class="s" style="--i:3"><span>3</span></div>
+        <div class="s" style="--i:4"><span>4</span></div>
+        <div class="s on" style="--i:5"><span>5</span></div>
+        <div class="s" style="--i:6"><span>6</span></div>
+        <div class="s" style="--i:7"><span>7</span></div>
+        <div class="s" style="--i:8"><span>8</span></div>
+        <div class="s on" style="--i:9"><span>9</span></div>
+      </div>
+      <div class="p1-ex">
+        <span class="l0"><b>nível 0</b>4 + 7</span>
+        <span class="l5"><b>nível 5</b>389 − 971 + 489 + 896 + 226</span>
+        <span class="l9"><b>nível 9</b>7 números de 5 dígitos</span>
+      </div>
+    </div>
+    <div>
+      <div class="term p1-api">
+        <div class="term-bar"><i></i><i></i><i></i><span>reasoning_gym_env · tarefa chain_sum</span></div>
+<pre><code>result = env.reset(...)
+result.observation.question
+<span class="c">→ "... 389 - 971 + 489 + 896 + 226 ="</span>
+
+result = env.step(ReasoningGymAction(answer="929"))
+result.reward   <span class="c">→ 0.0</span>
+<span class="or">ou, em outro episódio:</span>
+result = env.reset(...)
+result = env.step(ReasoningGymAction(answer="1029"))
+result.reward   <span class="c">→ 1.0</span></code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="p1-words">
+    <div class="w fragment"><b>episódio</b>uma pergunta respondida e corrigida</div>
+    <div class="w fragment"><b>grupo</b>8 respostas à mesma pergunta</div>
+    <div class="w fragment"><b>token</b>um pedaço de texto gerado; gerar é o que custa</div>
+  </div>
+  <div class="footnote">Fontes: envs/reasoning_gym_env no repositório OpenEnv · biblioteca reasoning-gym</div>
+</section>
+
+<!-- 4 · The problem and the question to the class -->
+<section>
+  <div class="eyebrow">O problema</div>
+  <h2>Que exercício treinar agora?</h2>
+  <div class="p1-problem">
+    <div>
+      <div class="p1-groups">
+        <div class="p1-group"><span class="p1-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lbl"><b>fácil demais</b><br>nada a aprender</span></div>
+        <div class="p1-group"><span class="p1-dots"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span><span class="lbl"><b>difícil demais</b><br>nada a aprender</span></div>
+        <div class="p1-group teach"><span class="p1-dots"><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i class="x"></i><i></i></span><span class="lbl"><b>no ponto</b><br>aprende</span></div>
+      </div>
+      <div class="p1-waste fragment">
+        <span class="num">80%</span>
+        <span class="lbl">dos grupos não ensinaram nada<small>no nosso piloto, com sorteio uniforme</small></span>
+      </div>
+    </div>
+    <div class="p1-ask">
+      <h3>Com um orçamento fixo, o que treinar?</h3>
+      <ul class="p1-opts">
+        <li class="fragment"><b>(a)</b>sortear tudo igual</li>
+        <li class="fragment"><b>(b)</b>do fácil ao difícil, numa ordem fixa</li>
+        <li class="fragment"><b>(c)</b>onde o modelo ora acerta, ora erra</li>
+      </ul>
+      <span class="p1-pause fragment">Pause o vídeo e escolha</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · How a change gets into OpenEnv -->
+<section>
+  <div class="eyebrow">Como o projeto decide</div>
+  <h2>Como uma mudança entra no OpenEnv</h2>
+  <div class="p1-path">
+    <div class="box">RFC<small>a proposta escrita</small></div>
+    <div class="box here">Discussão pública<small>qualquer pessoa comenta</small></div>
+    <div class="box">Aceita<small>por consenso</small></div>
+    <div class="box">PRs<small>com o código</small></div>
+  </div>
+  <div class="p1-rules">
+    <div class="card fragment">API nova no núcleo só entra com <b>RFC aceito</b></div>
+    <div class="card fragment"><code>Signed-off-by: Nome &lt;e-mail&gt;</code><small>em cada commit: “tenho o direito de contribuir com este código”</small></div>
+  </div>
+  <div class="footnote">Fontes: repositório OpenEnv (GOVERNANCE.md, README, rfcs/README.md, TECHNICAL_CHARTER.md) · consultado em 29/11/2026</div>
+</section>
+
+<!-- 6 · Our bet: (c) -->
+<section>
+  <div class="eyebrow">A proposta</div>
+  <h2>A nossa aposta: a (c)</h2>
+  <div class="p1-bet">
+    <div class="p1-ring">
+      <div class="n n1 fragment" data-fragment-index="1"><b>1</b>o sorteador de tarefas escolhe <code>sample</code></div>
+      <div class="n n2 fragment" data-fragment-index="2"><b>2</b>o modelo responde 8 vezes</div>
+      <div class="n n4 fragment" data-fragment-index="4"><b>4</b>o sorteador anota o resultado <code>update</code></div>
+      <div class="n n3 fragment" data-fragment-index="3"><b>3</b>o ambiente dá a nota</div>
+    </div>
+    <div class="p1-curve-box fragment" data-fragment-index="5">
+      <span class="chip ember">1 − p⁸ − (1 − p)⁸</span>
+      <div class="p1-curve" data-p1-curve></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Starting small -->
+<section>
+  <div class="eyebrow">Contribuições</div>
+  <h2>Começar pequeno</h2>
+  <div class="p1-prs">
+    <div class="card"><span class="n">#1252</span><span class="t"><code>finqa_env</code> respeita <code>reset(seed)</code></span><span class="tags"><span class="p1-st merged">Incorporado</span><span class="p1-who">Matheus</span></span></div>
+    <div class="card"><span class="n">#1253</span><span class="t">correção de erros de digitação</span><span class="tags"><span class="p1-st merged">Incorporado</span><span class="p1-who">Matheus</span></span></div>
+    <div class="card"><span class="n">#1444</span><span class="t">três ambientes respeitam <code>reset(seed)</code></span><span class="extra">+ um commit do mantenedor</span><span class="tags"><span class="p1-st merged">Incorporado</span><span class="p1-who">Tiago</span></span></div>
+  </div>
+  <div class="p1-rel">
+    <figure class="fragment"><span class="chip">v0.9.0 · 15/10</span><img src="assets/screenshots/release-v0.9.0.png" alt="Notas da versão v0.9.0: New Contributors, Matheus-F-Scatolin"></figure>
+    <figure class="fragment"><span class="chip">v0.10.0 · 22/10</span><img src="assets/screenshots/release-v0.10.0.png" alt="Notas da versão v0.10.0: New Contributors, tiagoperrupato"></figure>
+  </div>
+  <div class="footnote">Fontes: GitHub, openenv/OpenEnv #1252, #1253 e #1444; notas das versões v0.9.0 e v0.10.0 · capturas sem login em 29/11/2026</div>
+</section>
+
+<!-- 8 · The review, in public -->
+<section>
+  <div class="eyebrow">Contribuições</div>
+  <h2>A revisão em público</h2>
+  <div class="p1-review">
+    <ol class="timeline">
+      <li class="past"><span class="when">27/09</span><span class="what">RFC 013 aberto (#1256)</span></li>
+      <li class="key"><span class="when">18/10</span><span class="what">um contribuidor pede mudanças</span></li>
+      <li class="key"><span class="when">22/10</span><span class="what">mudamos o RFC; ele aprova</span></li>
+      <li class="fragment"><span class="when">28/10</span><span class="what">o RFC 014 cita o RFC 013</span></li>
+      <li class="fragment"><span class="when">10/11</span><span class="what">o plano de validação dos mantenedores sugere a avaliação proposta no RFC 013</span></li>
+    </ol>
+    <div class="p1-shots fragment">
+      <img src="assets/screenshots/review-1018.png" alt="rycerzes suggested changes on Oct 18, Contributor">
+      <img src="assets/screenshots/review-1022.png" alt="rycerzes approved these changes on Oct 22, Contributor">
+      <span class="p1-st review">Em revisão desde 27/09</span>
+    </div>
+  </div>
+  <div class="footnote">Fontes: GitHub, openenv/OpenEnv #1256 (revisões) e #1508 (RFC 014); plano de validação do RFC 008 no repositório OpenEnv · consultado em 29/11/2026</div>
+</section>
+
+<!-- 9 · What we built -->
+<section>
+  <div class="eyebrow">O que construímos</div>
+  <h2>O que construímos</h2>
+  <div class="p1-built">
+    <div class="b"><span class="k ok">✓</span><span class="t">Correções de sementes e textos</span><span class="tags"><span class="p1-st merged">Incorporado</span></span></div>
+    <div class="b"><span class="k">1</span><span class="t">A proposta (RFC 013)</span><span class="tags"><span class="p1-st review">Em revisão</span></span></div>
+    <div class="b"><span class="k">2</span><span class="t">Ler a lista de exercícios de um ambiente</span><span class="tags"><span class="p1-st fork">Só no fork</span></span></div>
+    <div class="b"><span class="k">3</span><span class="t">Os ambientes publicam exercícios e níveis</span><span class="tags"><span class="p1-st review">Em revisão</span><span class="p1-st fork">Só no fork</span></span></div>
+    <div class="b"><span class="k">4</span><span class="t">Sorteadores de tarefas: em ordem, uniforme, currículo</span><span class="tags"><span class="p1-st fork">Só no fork</span></span></div>
+    <div class="b"><span class="k">5</span><span class="t">A mesma prova fixa para os métodos</span><span class="tags"><span class="p1-st review">Em revisão · rascunho</span><span class="p1-st fork">Só no fork</span></span></div>
+    <div class="b"><span class="k">6</span><span class="t">Avaliar durante o treino, com um exemplo</span><span class="tags"><span class="p1-st fork">Só no fork</span></span></div>
+    <div class="b"><span class="k">exp</span><span class="t">Experimento: código e dados públicos</span><span class="tags"><span class="p1-st fork">Só no fork</span></span></div>
+  </div>
+  <div class="p1-also fragment">
+    <span class="chip">testes em cada passo</span>
+    <span class="chip">assistentes de código, com as regras do próprio OpenEnv</span>
+  </div>
+  <div class="hook p1-next fragment">O piloto: contando por token, a aposta perdia<small>parte 2 · Matheus</small></div>
+  <div class="footnote">Fontes: GitHub, openenv/OpenEnv #1256 (descrição, com os ramos de cada passo), #1708, #1709 e #1710 · consultado em 29/11/2026</div>
+</section>
+
+<!-- ======================= Part 2 · Matheus (slides 10-17) ======================= -->
+
+<!-- 10 · The experiment -->
+<section class="p2">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>O experimento</h2>
+  <div class="chips p2-setup">
+    <span class="chip">Llama 3.2 · 1 bilhão de parâmetros</span>
+    <span class="chip">chain_sum · níveis 0 a 9</span>
+    <span class="chip">8 respostas por pergunta</span>
+  </div>
+  <div class="p2-vs">
+    <div class="card"><span class="o">(a)</span><b>uniforme</b><small>sortear tudo igual</small></div>
+    <span class="x">×</span>
+    <div class="card ember-edge"><span class="o">(c)</span><b>currículo</b><small>onde o modelo ora acerta, ora erra</small></div>
+    <span class="out">(b) ficou fora</span>
+  </div>
+  <div class="p2-nums">
+    <div class="stat"><span class="num">5</span><span class="label">sementes: cada uma, uma repetição com outro sorteio</span></div>
+    <div class="stat"><span class="num">5 M</span><span class="label">tokens gerados por execução</span></div>
+    <div class="stat"><span class="num">800</span><span class="label">questões numa prova fixa, níveis 2 a 9</span></div>
+  </div>
+</section>
+
+<!-- 11 · Two measures, fixed before the runs -->
+<section class="p2">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>Comparar com o mesmo custo: duas medidas</h2>
+  <p class="p2-why">Com os mesmos 5 M de tokens, o número de respostas muda: o uniforme deu de 50 a 91 mil, o currículo de 58 a 99 mil.</p>
+  <div class="p2-measures">
+    <div class="card"><b>por token</b><p>mesmo texto gerado</p><small>nota média entre 4 e 5 milhões de tokens: o fim do orçamento</small></div>
+    <div class="card"><b>por episódio</b><p>mesmo número de respostas</p><small>1 episódio = 1 resposta · nota média entre os passos 100 e 700, até 44.800 respostas</small></div>
+  </div>
+  <div class="card ember-edge p2-fixed">
+    <div class="when"><span>08/11</span><small>antes das 10 execuções</small></div>
+    <div class="what">
+      <h4>escritas e registradas antes de rodar: as duas medidas, a regra de leitura e a previsão</h4>
+      <div class="guess"><span><b>+5</b> pontos por token</span><span><b>+4</b> pontos por episódio</span><span><b>4 de 5</b> sementes à frente</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Pilot and trial -->
+<section class="p2">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>Piloto e trial</h2>
+  <div class="p2-trial">
+    <div>
+      <h3>A perda do piloto não se repetiu</h3>
+      <h4>currículo − uniforme, por token, em pontos</h4>
+      <div class="p2-div">
+        <div class="r neg"><span class="l">semente 0 · piloto</span><span class="t"><i style="--v:7.7"></i></span><span class="v">−7,7</span></div>
+        <div class="r"><span class="l">semente 1 · trial</span><span class="t"><i style="--v:5.5"></i></span><span class="v">+5,5</span></div>
+        <div class="r"><span class="l">semente 2 · trial</span><span class="t"><i style="--v:18.3"></i></span><span class="v">+18,3</span></div>
+        <div class="r"><span class="l">semente 3 · trial</span><span class="t"><i style="--v:14.4"></i></span><span class="v">+14,4</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Peso pelo custo: a parte que a revisão pediu para tirar</h3>
+      <h4>contra o currículo sem esse peso, por token, sementes 1 a 3</h4>
+      <div class="p2-div">
+        <div class="r neg"><span class="l">fórmula original</span><span class="t"><i style="--v:4.3"></i></span><span class="v">−4,3</span></div>
+        <div class="r neg"><span class="l"></span><span class="t"><i style="--v:19.9"></i></span><span class="v">−19,9*</span></div>
+        <div class="r neg"><span class="l"></span><span class="t"><i style="--v:16.2"></i></span><span class="v">−16,2</span></div>
+        <div class="r soft"><span class="l">forma corrigida</span><span class="t"><i style="--v:0.1"></i></span><span class="v">+0,1</span></div>
+        <div class="r soft neg"><span class="l"></span><span class="t"><i style="--v:3.1"></i></span><span class="v">−3,1</span></div>
+        <div class="r soft"><span class="l"></span><span class="t"><i style="--v:1.6"></i></span><span class="v">+1,6</span></div>
+      </div>
+      <p class="p2-note">* nessa execução as respostas degeneraram: cortadas no limite de tamanho</p>
+    </div>
+  </div>
+  <div class="p2-take">O custo fica nos registros, não no peso do sorteio <span>→ o RFC mudou</span></div>
+  <div class="footnote">Fontes: GitHub, openenv/OpenEnv #1256 (revisão de 18/10) e #1508 (RFC 014) · consultado em 01/12/2026</div>
+</section>
+
+<!-- 13 · The reference experiment -->
+<section class="p2">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>O experimento de referência</h2>
+  <div class="stats p2-res">
+    <div class="stat"><span class="num ember">+8,2</span><span class="label">pontos contando por token</span><span class="p2-was">previsto: +5</span></div>
+    <div class="stat"><span class="num ember">+7,2</span><span class="label">pontos contando por episódio</span><span class="p2-was">previsto: +4</span></div>
+    <div class="stat"><span class="num">5 de 5</span><span class="label">sementes com o currículo à frente, nas duas medidas</span><span class="p2-was">previsto: 4 de 5</span></div>
+  </div>
+  <div class="p2-ref">
+    <div>
+      <h4>acerto na prova, por token, no fim do orçamento</h4>
+      <div class="bars">
+        <div class="bar"><span>sem treino</span><div class="track"><div class="fill" style="--v: 44"></div></div><span class="val">44%</span></div>
+        <div class="bar"><span>uniforme</span><div class="track"><div class="fill" style="--v: 77.7"></div></div><span class="val">77,7%</span></div>
+        <div class="bar hi"><span>currículo</span><div class="track"><div class="fill" style="--v: 85.9"></div></div><span class="val">85,9%</span></div>
+      </div>
+    </div>
+    <div>
+      <h4>currículo − uniforme, por token, em cada semente</h4>
+      <div class="bars p2-seeds">
+        <div class="bar hi"><span>semente 5</span><div class="track"><div class="fill" style="--v: 18.5"></div></div><span class="val">+3,7</span></div>
+        <div class="bar hi"><span>semente 6</span><div class="track"><div class="fill" style="--v: 76"></div></div><span class="val">+15,2</span></div>
+        <div class="bar hi"><span>semente 7</span><div class="track"><div class="fill" style="--v: 52"></div></div><span class="val">+10,4</span></div>
+        <div class="bar hi"><span>semente 8</span><div class="track"><div class="fill" style="--v: 13.5"></div></div><span class="val">+2,7</span></div>
+        <div class="bar hi"><span>semente 9</span><div class="track"><div class="fill" style="--v: 46"></div></div><span class="val">+9,2</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · The staircase: where each sampler sent its groups -->
+<section class="p2">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>O currículo sobe de nível; o uniforme não</h2>
+  <div class="p2-stairs">
+    <div class="p2-stair">
+      <h3>Uniforme</h3>
+      <div class="plot">
+        <div class="ytitle">% dos grupos de treino</div>
+        <div class="yticks"><span style="--t:20">20%</span><span style="--t:10">10%</span><span style="--t:0">0%</span></div>
+        <div class="bars">
+          <div class="c"><i class="a" style="--v:9.4"></i><i class="b" style="--v:9.6"></i><span>0</span></div>
+          <div class="c"><i class="a" style="--v:10.0"></i><i class="b" style="--v:9.9"></i><span>1</span></div>
+          <div class="c"><i class="a" style="--v:10.7"></i><i class="b" style="--v:10.5"></i><span>2</span></div>
+          <div class="c"><i class="a" style="--v:10.3"></i><i class="b" style="--v:9.7"></i><span>3</span></div>
+          <div class="c"><i class="a" style="--v:9.8"></i><i class="b" style="--v:10.0"></i><span>4</span></div>
+          <div class="c"><i class="a" style="--v:10.8"></i><i class="b" style="--v:10.3"></i><span>5</span></div>
+          <div class="c"><i class="a" style="--v:9.2"></i><i class="b" style="--v:9.3"></i><span>6</span></div>
+          <div class="c"><i class="a" style="--v:9.5"></i><i class="b" style="--v:10.7"></i><span>7</span></div>
+          <div class="c"><i class="a" style="--v:10.2"></i><i class="b" style="--v:10.1"></i><span>8</span></div>
+          <div class="c"><i class="a" style="--v:9.9"></i><i class="b" style="--v:10.0"></i><span>9</span></div>
+        </div>
+      </div>
+      <div class="xtitle">nível da tarefa</div>
+    </div>
+    <div class="p2-stair hi">
+      <h3>Currículo</h3>
+      <div class="plot">
+        <div class="ytitle">% dos grupos de treino</div>
+        <div class="yticks"><span style="--t:20">20%</span><span style="--t:10">10%</span><span style="--t:0">0%</span></div>
+        <div class="bars">
+          <div class="c"><i class="a" style="--v:5.7"></i><i class="b" style="--v:2.5"></i><span>0</span></div>
+          <div class="c"><i class="a" style="--v:4.9"></i><i class="b" style="--v:3.8"></i><span>1</span></div>
+          <div class="c"><i class="a" style="--v:5.3"></i><i class="b" style="--v:2.7"></i><span>2</span></div>
+          <div class="c"><i class="a" style="--v:5.9"></i><i class="b" style="--v:3.4"></i><span>3</span></div>
+          <div class="c"><i class="a" style="--v:21.2"></i><i class="b" style="--v:7.1"></i><span>4</span></div>
+          <div class="c"><i class="a" style="--v:20.9"></i><i class="b" style="--v:8.7"></i><span>5</span></div>
+          <div class="c"><i class="a" style="--v:13.3"></i><i class="b" style="--v:17.0"></i><span>6</span></div>
+          <div class="c"><i class="a" style="--v:9.7"></i><i class="b" style="--v:18.6"></i><span>7</span></div>
+          <div class="c"><i class="a" style="--v:7.0"></i><i class="b" style="--v:17.1"></i><span>8</span></div>
+          <div class="c"><i class="a" style="--v:6.1"></i><i class="b" style="--v:19.1"></i><span>9</span></div>
+        </div>
+      </div>
+      <div class="xtitle">nível da tarefa</div>
+    </div>
+  </div>
+  <div class="p2-legend">
+    <span><i class="a"></i>primeiros 100 passos</span>
+    <span><i class="b"></i>últimos 100 passos</span>
+    <span class="note">média das 5 sementes</span>
+  </div>
+</section>
+
+<!-- 15 · Before and after: the question of slide 1 -->
+<section class="p2">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>Antes e depois</h2>
+  <div class="p2-ba">
+    <div>
+      <div class="p1-hook-h"><b>antes do treino</b> · nota 0</div>
+      <div class="term p1-hook">
+        <div class="term-bar"><i></i><i></i><i></i><span>questão de teste · nível 5</span></div>
+<pre><code><span class="q">389 - 971 + 489 + 896 + 226 =</span>
+<span class="out">
+389 - 971 = -582
+<span class="bad">-582 + 489 = -193</span>
+-193 + 896 = 703
+703 + 226 = 929
+
+The final answer is: 929</span></code></pre>
+      </div>
+      <div class="p2-got bad">929 ✗</div>
+    </div>
+    <div>
+      <div class="p1-hook-h"><b>depois do treino</b> · currículo, semente 5 · nota 1</div>
+      <div class="term p1-hook">
+        <div class="term-bar"><i></i><i></i><i></i><span>a mesma questão, na última avaliação</span></div>
+<pre><code><span class="q">389 - 971 + 489 + 896 + 226 =</span>
+<span class="out">
+Work step by step:
+
+389 - 971 = -582
+<span class="ok">-582 + 489 = -93</span>
+-93 + 896 = 803
+803 + 226 = 1,029</span></code></pre>
+      </div>
+      <div class="p2-got ok">1,029 ✓<small>1,029 = 1029: vírgula de milhar do inglês</small></div>
+    </div>
+  </div>
+  <div class="p2-flip">
+    <span><b>369</b>questões de errado para certo</span>
+    <span><b>9</b>de certo para errado</span>
+    <small>nessa execução, em 1.000 questões · o uniforme também acerta esta: aqui é o treino, não a comparação</small>
+  </div>
+</section>
+
+<!-- 16 · What we take from this -->
+<section class="p2">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>O que levamos daqui</h2>
+  <div class="p2-end">
+    <ul class="facts">
+      <li class="good">nesta tarefa, com este modelo e este orçamento, a (c) ganhou da (a)<small>1 tarefa · 1 modelo · 1 orçamento<br>5 sementes · 1 máquina</small></li>
+      <li>um resultado nulo mudou o RFC</li>
+      <li>escrever a previsão antes de rodar</li>
+    </ul>
+    <div class="p2-open">
+      <h4>o que segue aberto no OpenEnv</h4>
+      <div class="r"><span class="n">#1256</span><span class="t">RFC 013<small>um contribuidor aprovou; nenhum mantenedor revisou</small></span><span class="p1-st review">Em revisão</span></div>
+      <div class="r"><span class="n">#1708 · #1709</span><span class="t">ambientes publicam exercícios e níveis</span><span class="p1-st review">Em revisão</span></div>
+      <div class="r"><span class="n">#1710</span><span class="t">a mesma prova fixa para os métodos</span><span class="p1-st review">Em revisão · rascunho</span></div>
+      <div class="r"><span class="n">fork</span><span class="t">sorteadores, avaliação no treino, experimento</span><span class="p1-st fork">Só no fork</span></div>
+    </div>
+  </div>
+  <div class="footnote">Fonte: GitHub, openenv/OpenEnv #1256, #1708, #1709 e #1710 · consultado em 01/12/2026</div>
+</section>
+
+<!-- 17 · Thanks and links -->
+<section class="p2 p2-thanks">
+  <div class="eyebrow">Parte 2 · Matheus</div>
+  <h2>Obrigado</h2>
+  <div class="people"><b>Tiago Perrupato</b> e <b>Matheus Scatolin</b></div>
+  <ul class="p2-links">
+    <li><span>OpenEnv</span><a href="https://github.com/openenv/OpenEnv" target="_blank" rel="noopener">github.com/openenv/OpenEnv</a></li>
+    <li><span>RFC 013</span><a href="https://github.com/openenv/OpenEnv/pull/1256" target="_blank" rel="noopener">github.com/openenv/OpenEnv/pull/1256</a></li>
+    <li><span>código e dados do experimento</span><a href="https://github.com/Matheus-F-Scatolin/OpenEnv/tree/rfc-013-trial" target="_blank" rel="noopener">github.com/Matheus-F-Scatolin/OpenEnv/tree/rfc-013-trial</a></li>
+    <li><span>repositório do projeto</span><a href="https://github.com/tiagoperrupato/mc851-openenv-curriculum" target="_blank" rel="noopener">github.com/tiagoperrupato/mc851-openenv-curriculum</a></li>
+  </ul>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="deck.js"></script>
+<script src="part-1.js"></script>
+<script src="part-2.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 3,
+    hash: true,
+    center: false,
+    controls: false,
+    progress: false,
+    slideNumber: "c",
+    transition: "fade",
+    transitionSpeed: "fast",
+    backgroundTransition: "fade",
+    pdfMaxPagesPerSlide: 1,
+    pdfSeparateFragments: false,
+  })
+    .then(() => document.fonts.ready)
+    .then(() => Deck.render(document));
+</script>
+</body>
+</html>

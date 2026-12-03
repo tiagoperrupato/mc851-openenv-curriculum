@@ -1,0 +1,18 @@
+# echo_env session recorded 2026-09-15T03:07:10+00:00
+# base_url: https://openenv-echo-env.hf.space
+# openenv version: 0.4.2
+# elapsed: 1.0s
+
+>>> env = EchoEnv(base_url="https://openenv-echo-env.hf.space").sync()
+>>> result = env.reset()
+observation: GenericMCPObservation
+reward: 0.0  done: False
+
+>>> [tool.name for tool in env.list_tools()]
+['echo_message', 'echo_with_length']
+
+>>> result = env.step(CallToolAction(tool_name="echo_message", arguments={"message": "Olá, MC851!"}))
+observation.result["data"]: 'Olá, MC851!'
+reward: None  done: False
+
+# raw step observation: CallToolObservation(done=False, reward=None, metadata={}, tool_name='echo_message', result={'content': [{'type': 'text', 'text': 'Olá, MC851!', 'annotations': None, 'meta': None}], 'structured_content': {'result': 'Olá, MC851!'}, 'meta': {'fastmcp': {'wrap_result': True}}, 'data': 'Olá, MC851!', 'is_error': False}, error=None)

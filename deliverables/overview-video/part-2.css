@@ -1,0 +1,116 @@
+/* ==========================================================================
+   OpenEnv overview deck: part 2 styles (slides 9-13)
+   --------------------------------------------------------------------------
+   Classes for slides 9-13, with the prefix `p2-`, using the tokens of theme.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Type scale for part 2. Every part-2 <section> carries class="p2", so these
+   selectors only match slides 9-13 and never touch the recorded slides 1-8.
+   The theme sizes were set for slides with one or two components; part 2
+   slides carry three or four, so body text drops from 32px to 26px (the
+   density of slide 8) and the display numbers shrink to match.
+   -------------------------------------------------------------------------- */
+.p2 h2 { font-size: 72px; }
+.p2 .sub { font-size: 32px; margin-bottom: 30px; }
+.p2 h3 { font-size: 32px; margin-bottom: 8px; }
+.p2 .card h3 { margin-bottom: 14px; }
+.p2 h4 { font-size: 23px; }
+.p2 .card { padding: 28px 32px; }
+.p2 .stack > * + * { margin-top: 44px; }
+.p2 .row { gap: 56px; }
+
+.p2 .facts li { font-size: 26px; margin-bottom: 16px; padding-left: 34px; }
+.p2 .facts li::before { width: 12px; height: 12px; }
+.p2 .facts li:last-child { margin-bottom: 0; }
+
+.p2 .stat .num { font-size: 80px; }
+.p2 .stat .label { font-size: 22px; margin-top: 10px; }
+.p2 .stats { gap: 72px; margin-top: 8px; }
+
+.p2 .split > .divider { font-size: 44px; }
+
+.p2 .bar { font-size: 22px; gap: 18px; grid-template-columns: 260px 1fr 110px; }
+.p2 .bar .track { height: 26px; }
+.p2 .bars { gap: 22px; }
+.p2 .chips { gap: 10px; }
+.p2 .chip { font-size: 21px; padding: 6px 14px; }
+.p2 .chips .sep { font-size: 22px; }
+
+.p2 .quote { font-size: 28px; padding-left: 32px; }
+.p2 .quote cite { font-size: 17px; margin-top: 10px; }
+
+.p2 .timeline .when { font-size: 21px; padding-top: 2px; }
+.p2 .timeline .what { font-size: 25px; }
+.p2 .timeline .what small { font-size: 18px; }
+.p2 .timeline li { padding: 14px 0; }
+.p2 .timeline li::before { top: 28px; }
+
+.p2 .shot figcaption { font-size: 18px; }
+
+/* Bars: who wrote the commits (slide 10) — second line under the author name. */
+.p2-who {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--dim);
+}
+
+/* Small aside under a column (slides 11, 12). */
+.p2-note { font-size: 21px; line-height: 1.35; color: var(--muted); }
+.p2-note b { color: var(--muted); }
+
+/* Compact chip for the 11 committee organizations (slide 11). */
+.p2-org { font-size: 18px; padding: 5px 11px; }
+
+/* Vertical stack of .stat (slide 12), since .stats is a horizontal row. */
+.p2-statcol { display: grid; gap: 30px; }
+
+/* Numbered conclusions (slide 13). Scoped under .p2 so it outranks the
+   theme's `.reveal ol { margin: 0 }`. */
+.p2 .p2-takeaways {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+  display: grid;
+  gap: 16px;
+  counter-reset: p2t;
+}
+
+.p2-takeaways li {
+  position: relative;
+  padding-left: 66px;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.p2-takeaways li::before {
+  counter-increment: p2t;
+  content: counter(p2t);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ember);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--ember);
+}
+
+.p2-takeaways b { display: block; margin-bottom: 4px; font-size: 27px; color: var(--text); }
+
+/* Closing line (slide 13). */
+.p2-thanks {
+  margin-top: 56px;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.p2-thanks span { color: var(--ember); }

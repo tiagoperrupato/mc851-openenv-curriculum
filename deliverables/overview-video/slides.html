@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenEnv: Visão Geral (MC851-A)</title>
+<!--
+  Deliverable 1 overview deck.
+  - On-screen text is Portuguese; markup, classes and comments are English.
+  - Styles: theme.css, plus part-2.css for slides 9-13.
+  - Preview: open this file directly in Chrome (no server needed).
+-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/monokai.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="part-2.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ======================================================================
+     PART 1 · slides 1-8
+     ====================================================================== -->
+
+<!-- 1 · Cover -->
+<section class="cover">
+  <div>
+    <div class="eyebrow">MC851-A · Projeto em Computação I · 2s2026</div>
+    <h1>OpenEnv</h1>
+    <div class="title-sub">Visão geral do sistema</div>
+    <p class="tagline">Ambientes de execução para <b>treinar agentes de IA</b> com aprendizado por reforço</p>
+    <div class="people"><b>Tiago Perrupato</b> e <b>Matheus Scatolin</b><span class="affil">Instituto de Computação · UNICAMP</span></div>
+    <div class="org-pill"><img src="assets/brand/openenv-avatar.webp" alt="Logo do OpenEnv no Hugging Face">github.com/huggingface/OpenEnv</div>
+  </div>
+  <div class="hero"><div data-cube="200"></div></div>
+</section>
+
+<!-- 2 · Why OpenEnv -->
+<section>
+  <div class="eyebrow">Escolha do sistema</div>
+  <h2>Por que o OpenEnv?</h2>
+  <p class="sub">Avaliamos cinco projetos de IA com licença livre, usando os mesmos critérios.</p>
+  <div class="chips" style="margin-bottom: 40px">
+    <span class="chip ember">roda no nosso hardware</span>
+    <span class="chip ember">aberto a novos contribuidores</span>
+    <span class="chip ember">encaixe com Python, ML e RL</span>
+  </div>
+  <div class="options">
+    <div class="option"><span class="name">Pi</span><span class="what">Harness minimalista para agentes de código</span><span class="lic">MIT</span></div>
+    <div class="option"><span class="name">OpenHands</span><span class="what">Agente autônomo de engenharia de software</span><span class="lic">MIT</span></div>
+    <div class="option"><span class="name">edge0</span><span class="what">Inferência de modelos grandes no próprio dispositivo</span><span class="lic">Apache-2.0</span></div>
+    <div class="option"><span class="name">browser-use</span><span class="what">Agentes que navegam e agem na web</span><span class="lic">MIT</span></div>
+    <div class="option pick">
+      <span class="tag">Escolhido</span>
+      <span class="name">OpenEnv</span>
+      <span class="what">Ambientes para treinar agentes com aprendizado por reforço. Atendeu melhor aos três critérios, ainda tem áreas cruas e espaço real para contribuições relevantes.</span>
+      <span class="lic">BSD-3-Clause</span>
+    </div>
+  </div>
+  <div class="footnote">Licenças: API do GitHub (earendil-works/pi, OpenHands/OpenHands, Edge0-AI/Edge0, browser-use/browser-use, huggingface/OpenEnv) · consultado em 15/09/2026</div>
+</section>
+
+<!-- 3 · RL basics -->
+<section>
+  <div class="eyebrow">Conceitos básicos</div>
+  <h2>Agentes aprendem fazendo</h2>
+  <p class="sub">Aprendizado por reforço: o modelo age, o ambiente responde, e a recompensa diz se foi bom.</p>
+  <div class="row">
+    <figure style="width: 900px"><div class="board" data-sketch="rlLoop"></div></figure>
+    <div class="grow">
+      <figure class="shot"><img src="assets/envs/unity-3dball.gif" alt="Simulação Unity: agentes equilibrando bolas"><figcaption>Um ambiente: equilibrar a bola (unity_env)</figcaption></figure>
+      <div class="chips" style="margin-top: 36px">
+        <span class="chip soft">agente</span><span class="chip soft">ambiente</span><span class="chip soft">ação</span>
+        <span class="chip soft">observação</span><span class="chip ember">recompensa</span><span class="chip soft">episódio</span>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">GIF: envs/unity_env · repositório OpenEnv (BSD-3-Clause)</div>
+</section>
+
+<!-- 4 · What OpenEnv is -->
+<section>
+  <div class="eyebrow">Conceitos básicos</div>
+  <h2>O que é o OpenEnv</h2>
+  <p class="sub">Uma interface padrão entre quem treina, o agente e o ambiente, no estilo Gymnasium.</p>
+  <div class="row">
+    <figure style="width: 760px">
+      <div class="board"><img src="assets/figures/ecosystem-diagram.png" alt="Diagrama: qualquer treinador, qualquer harness e qualquer ambiente conectados pelo OpenEnv"></div>
+      <figcaption>Qualquer treinador · qualquer harness de agente · qualquer ambiente</figcaption>
+    </figure>
+    <div class="grow stack">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>python</span></div>
+        <pre><code class="language-python" data-trim data-noescape>
+from echo_env import CallToolAction, EchoEnv
+
+with EchoEnv(base_url=SPACE_URL).sync() as env:
+    result = env.reset()
+    action = CallToolAction(tool_name="echo_message",
+                            arguments={"message": "Olá!"})
+    result = env.step(action)
+    result.observation, result.reward, result.done
+        </code></pre>
+      </div>
+      <div class="chips">
+        <span class="chip ember">reset()</span><span class="chip ember">step(ação)</span><span class="chip ember">state()</span>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>pypi</b><i>v0.4.2</i></span>
+        <span class="badge"><b>License</b><i>BSD-3-Clause</i></span>
+        <span class="badge ember"><b>GitHub ★</b><i>2,5 mil+</i></span>
+        <span class="badge green"><b>ambientes</b><i>39</i></span>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">Diagrama: blog Hugging Face (08/06/2026) · código: README do OpenEnv · stars: API do GitHub (huggingface/OpenEnv) · consultado em 15/09/2026</div>
+</section>
+
+<!-- 5 · History -->
+<section>
+  <div class="eyebrow">Contexto histórico</div>
+  <h2>De onde veio</h2>
+  <div class="row" style="margin-top: 20px">
+    <ol class="timeline grow">
+      <li class="past"><span class="when">2016</span><span class="what">OpenAI Gym: uma API padrão para pesquisa em RL</span></li>
+      <li class="past"><span class="when">2022</span><span class="what">Gymnasium: a Farama Foundation assume a manutenção</span></li>
+      <li class="past"><span class="when">jan/2025</span><span class="what">DeepSeek-R1: RL em escala para ensinar LLMs a raciocinar</span></li>
+      <li class="key"><span class="when">out/2025</span><span class="what">Meta PyTorch cria o OpenEnv (01/10) e lança com a Hugging Face (23/10)</span></li>
+      <li><span class="when">jan/2026</span><span class="what">Fluxo de contribuição “agentic-first”, pensado para Claude Code<small>PR #287</small></span></li>
+      <li><span class="when">mar/2026</span><span class="what">Hackathon do OpenEnv na Índia, até abril (Meta, Hugging Face, PyTorch)</span></li>
+      <li class="key"><span class="when">jun/2026</span><span class="what">Vira projeto de várias empresas; repositório migra para huggingface/OpenEnv<small>02/06 · PR #736</small></span></li>
+      <li><span class="when">set/2026</span><span class="what">Versão v0.4.2 (09/09)</span></li>
+    </ol>
+    <div style="width: 540px" class="stack">
+      <figure class="shot"><img src="assets/brand/launch-thumbnail.png" alt="Imagem do anúncio Introducing OpenEnv"><figcaption>Anúncio no blog da Hugging Face, 23/10/2025</figcaption></figure>
+      <div class="card">
+        <h4>No lançamento</h4>
+        <p class="small" style="margin: 0">Peça da pilha de pós-treino do PyTorch, com um hub de ambientes no Hugging Face. Pacote <code>openenv-core</code> no PyPI desde 21/10/2025.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">Fontes: arXiv 1606.01540 (Gym) · farama.org, 25/10/2022 · arXiv 2501.12948 (DeepSeek-R1) · blog Hugging Face (23/10/2025) · pypi.org/project/openenv-core · pytorch.org/event/openenv-ai-hackathon · git log do OpenEnv · consultado em 15/09/2026</div>
+</section>
+
+<!-- 6 · Architecture -->
+<section>
+  <div class="eyebrow">Conceitos básicos · Arquitetura</div>
+  <h2>Como funciona por dentro</h2>
+  <div class="row" style="margin-top: 24px">
+    <figure class="grow"><div class="board" data-sketch="architecture"></div></figure>
+    <div style="width: 520px" class="stack">
+      <div class="quote">“If an agent could reset after crashing a car, it would learn that consequences are reversible.”<cite>INVARIANTS.md · OpenEnv</cite></div>
+      <div class="card">
+        <ul class="facts" style="margin: 0">
+          <li class="good">A recompensa é calculada dentro do ambiente</li>
+          <li class="bad">O agente não pode dar reset: consequência não se desfaz</li>
+          <li class="good">Cada ambiente roda isolado num contêiner</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">Fontes: src/openenv/core (env_client.py, env_server/http_server.py) · .claude/docs/INVARIANTS.md · RFC 001 e 002</div>
+</section>
+
+<!-- 7 · In action -->
+<section>
+  <div class="eyebrow">Funcionalidades</div>
+  <h2>Em ação</h2>
+  <p class="sub">O mesmo ambiente por duas portas: a web para pessoas, o cliente para código.</p>
+  <div class="row">
+    <figure class="shot" style="width: 860px"><img src="assets/screenshots/echo-playground.png" alt="Playground web do echo_env após Reset e Step"><figcaption>Playground web do Space openenv/echo_env · Reset e Step pelo navegador</figcaption></figure>
+    <div class="grow stack">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>sessão real · 15/09/2026</span></div>
+        <pre><code class="nohighlight" data-noescape style="font-size: 19px"><span class="prompt">&gt;&gt;&gt;</span> env = EchoEnv(base_url=
+...     "https://openenv-echo-env.hf.space").sync()
+<span class="prompt">&gt;&gt;&gt;</span> result = env.reset()
+<span class="out">reward: 0.0  done: False</span>
+<span class="prompt">&gt;&gt;&gt;</span> [t.name for t in env.list_tools()]
+<span class="out">['echo_message', 'echo_with_length']</span>
+<span class="prompt">&gt;&gt;&gt;</span> result = env.step(CallToolAction(
+...     tool_name="echo_message",
+...     arguments={"message": "Olá, MC851!"}))
+<span class="prompt">&gt;&gt;&gt;</span> result.observation.result["data"]
+<span class="ok">'Olá, MC851!'</span></code></pre>
+      </div>
+      <figure class="shot"><img src="assets/screenshots/hub-org-header.png" alt="Página da organização OpenEnv no Hugging Face"><figcaption>Publicado no Hub: huggingface.co/openenv</figcaption></figure>
+    </div>
+  </div>
+  <div class="footnote">Capturas e sessão: tools/capture_screenshots.py e tools/demo_echo_session.py (openenv 0.4.2) · 15/09/2026</div>
+</section>
+
+<!-- 8 · Features -->
+<section>
+  <div class="eyebrow">Funcionalidades</div>
+  <h2>Um protocolo, muitos ambientes</h2>
+  <p class="sub">39 ambientes de referência: jogos, código e terminal, navegador, simuladores, raciocínio.</p>
+  <div class="mosaic">
+    <figure><img src="assets/envs/unity-pushblock.gif" alt="Unity PushBlock"><figcaption><b>Unity</b>simulação 3D</figcaption></figure>
+    <figure><img src="assets/envs/dm-control-quadruped.png" alt="dm_control quadruped"><figcaption><b>dm_control</b>robótica</figcaption></figure>
+    <figure><img src="assets/envs/openapps-demo.gif" alt="OpenApps"><figcaption><b>OpenApps</b>aplicativos web</figcaption></figure>
+    <figure><img src="assets/envs/dm-control-cartpole.png" alt="dm_control cartpole"><figcaption><b>cartpole</b>controle clássico</figcaption></figure>
+  </div>
+  <div class="row center" style="margin-top: 36px">
+    <div class="grow stack">
+      <div>
+        <h4>Crie e publique o seu</h4>
+        <div class="chips"><span class="chip ember">openenv init</span><span class="sep">→</span><span class="chip">build</span><span class="sep">→</span><span class="chip">push</span><span class="sep">→</span><span class="chip">validate</span></div>
+      </div>
+      <div>
+        <h4>Treine com</h4>
+        <div class="chips"><span class="chip soft">TRL</span><span class="chip soft">torchforge</span><span class="chip soft">Unsloth</span><span class="chip soft">SkyRL</span><span class="chip soft">ART</span><span class="chip soft">Oumi</span></div>
+      </div>
+    </div>
+    <div class="hook" style="position: static; max-width: 600px">Mas como esse código é construído, e quem decide o que entra nele?</div>
+  </div>
+  <div class="footnote">Fontes: envs/ e src/openenv/cli/commands/ no repositório OpenEnv (commit da592956) · README (integrações) · GIFs e imagens: envs/unity_env, envs/dm_control_env, envs/openapp_env (BSD-3-Clause)</div>
+</section>
+
+<!-- ======================================================================
+     PART 2 · slides 9-13
+     ====================================================================== -->
+
+<!-- 9 · Code quality -->
+<section class="p2">
+  <div class="eyebrow">Qualidade do código</div>
+  <h2>Núcleo pequeno, periferia enorme</h2>
+  <p class="sub">Tamanho, testes e CI, documentos de invariantes, e uma RFC à frente do código.</p>
+  <div class="stats" style="margin-bottom: 64px">
+    <div class="stat"><span class="num">23.319</span><span class="label">linhas no núcleo (<code>src/</code>)</span></div>
+    <div class="stat"><span class="num ember">96.658</span><span class="label">linhas nos 39 ambientes</span></div>
+    <div class="stat"><span class="num">116</span><span class="label">arquivos de teste</span></div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <h3>O que segura</h3>
+      <ul class="facts" style="margin: 0">
+        <li class="good">Seis documentos de design no repositório</li>
+        <li class="good">Mudança grande passa por RFC</li>
+        <li class="good">Todo PR: testes, formatação e lint</li>
+      </ul>
+    </div>
+    <div class="divider">vs</div>
+    <div class="card ember-edge">
+      <h3>O que fica de fora</h3>
+      <ul class="facts" style="margin: 0">
+        <li class="bad">CI pula <code>docker</code>: nenhum contêiner sobe</li>
+        <li class="bad">Sem checagem de tipos, sem cobertura</li>
+        <li class="bad">RFC 008: 4 níveis no papel, 1 no código</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footnote">Fontes: OpenEnv no commit da592956 — contagem de linhas, .claude/docs/, .github/workflows/test.yml, pyproject.toml, RFC 008, validation/runner.py · 15/09/2026</div>
+</section>
+
+<!-- 10 · Development dynamics -->
+<section class="p2">
+  <div class="eyebrow">Dinâmica de desenvolvimento</div>
+  <h2>Dois terços dos commits, duas pessoas</h2>
+  <p class="sub">Versionamento, o caminho de uma mudança, canais de comunicação e agentes de IA.</p>
+  <div class="row">
+    <div class="grow stack">
+      <div>
+        <h4>Commits sem merge · 19/06 a 10/09/2026</h4>
+        <div class="bars">
+          <div class="bar hi"><span>burtenshaw<span class="p2-who">Hugging Face</span></span><div class="track"><div class="fill" style="--v: 36.1"></div></div><span class="val">65</span></div>
+          <div class="bar hi"><span>Sergio Paniego<span class="p2-who">Hugging Face</span></span><div class="track"><div class="fill" style="--v: 31.7"></div></div><span class="val">57</span></div>
+          <div class="bar"><span>outras 20 contas<span class="p2-who">pessoas e bots</span></span><div class="track"><div class="fill" style="--v: 32.2"></div></div><span class="val">58</span></div>
+        </div>
+      </div>
+      <div>
+        <h4>Como uma mudança entra</h4>
+        <div class="chips">
+          <span class="chip">issue ou RFC</span><span class="sep">→</span>
+          <span class="chip">PR de um fork</span><span class="sep">→</span>
+          <span class="chip">CI e revisão</span><span class="sep">→</span>
+          <span class="chip ember">squash merge</span>
+        </div>
+      </div>
+      <div class="quote">“OpenEnv is an agentic-first project designed for Claude Code contributions.”<cite>CONTRIBUTING.md · OpenEnv</cite></div>
+    </div>
+    <div style="width: 560px" class="stack">
+      <div class="card">
+        <ul class="facts" style="margin: 0">
+          <li>1.762 commits · 8 versões</li>
+          <li>1.053 PRs · 548 com merge</li>
+          <li>102 issues · 1 modelo (RFC)</li>
+          <li class="bad"><code>good first issue</code>: 0 abertas</li>
+          <li class="bad">Discord, sem lista de e-mails</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">Fontes: git log e git shortlog do OpenEnv (da592956) · data/github/2026-09-15-counts.json, pela API do GitHub · CONTRIBUTING.md, CLAUDE.md, README · 15/09/2026</div>
+</section>
+
+<!-- 11 · Community and governance -->
+<section class="p2">
+  <div class="eyebrow">Comunidade de desenvolvimento</div>
+  <h2>Licença aberta, governança de empresas</h2>
+  <p class="sub">A licença, o CLA que saiu, o copyright que mudou de nome, o comitê e quem paga.</p>
+  <div class="row">
+    <div class="grow stack">
+      <ol class="timeline">
+        <li class="past"><span class="when">out/2025</span><span class="what">Licença BSD-3, copyright da Meta · o CLA da Meta é exigido<small>6f2ac5bd · 15/10/2025</small></span></li>
+        <li class="key"><span class="when">mai/2026</span><span class="what">A checagem do CLA é removida<small>fed98a23 · PR #728 · 630 PRs com “CLA Signed”</small></span></li>
+        <li class="key"><span class="when">jun/2026</span><span class="what">Repositório migra para a Hugging Face; um comitê passa a coordenar<small>PR #736 · post de governança, 08/06</small></span></li>
+        <li class="key"><span class="when">jul/2026</span><span class="what">Copyright passa a Hugging Face · licença continua BSD-3<small>878280b6 · PR #895</small></span></li>
+      </ol>
+      <p class="p2-note" style="margin: 0"><b>Quem paga:</b> sem arquivo de doações. Quem banca são os empregadores.</p>
+    </div>
+    <div style="width: 560px" class="stack">
+      <figure class="shot"><img src="assets/brand/governance-banner.png" alt="Banner do post de governança do OpenEnv, com os logotipos do comitê"><figcaption>Post de governança do OpenEnv · 08/06/2026</figcaption></figure>
+      <div class="card">
+        <h4 style="margin-bottom: 16px">O comitê que coordena o projeto</h4>
+        <div class="chips">
+          <span class="chip soft p2-org">Meta-PyTorch</span><span class="chip soft p2-org">Hugging Face</span><span class="chip soft p2-org">Microsoft</span><span class="chip soft p2-org">Nvidia</span><span class="chip soft p2-org">Reflection</span><span class="chip soft p2-org">Unsloth</span><span class="chip soft p2-org">Modal</span><span class="chip soft p2-org">Prime Intellect</span><span class="chip soft p2-org">Mercor</span><span class="chip soft p2-org">Fleet AI</span><span class="chip soft p2-org">RadixArk</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">Fontes: git log de LICENSE e CONTRIBUTING.md · counts.json (rótulo “CLA Signed”) · huggingface.co/blog/openenv-agentic-rl, 08/06/2026 (comitê e imagem) · 15/09/2026</div>
+</section>
+
+<!-- 12 · Adoption impacts -->
+<section class="p2">
+  <div class="eyebrow">Impactos da adoção</div>
+  <h2>4.668 ambientes, quase todos dormindo</h2>
+  <p class="sub">Spaces marcados com “openenv” no Hugging Face, de 3.628 donos · censo de 14/09/2026.</p>
+  <div class="row">
+    <div class="grow"><div id="p2-census-chart"></div></div>
+    <div style="width: 470px" class="stack">
+      <div class="stat"><span class="num ember">86,2%</span><span class="label">dormindo (SLEEPING)</span></div>
+      <div class="card">
+        <ul class="facts" style="margin: 0">
+          <li class="bad">10,0% nem sobem</li>
+          <li class="bad">83,4% sem licença</li>
+          <li>13 Spaces oficiais</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">Fonte: censo dos Spaces com a tag openenv pela API do Hugging Face, congelado em 14/09/2026 — data/hub-census/ · hackathon: pytorch.org/event/openenv-ai-hackathon</div>
+</section>
+
+<!-- 13 · Conclusion -->
+<section class="p2">
+  <div class="eyebrow">Conclusão</div>
+  <h2>O que levamos daqui</h2>
+  <p class="sub">Três conclusões, onde vemos espaço (ainda preliminar) e as próximas entregas.</p>
+  <ol class="p2-takeaways">
+    <li><b>Núcleo bem guardado, periferia irregular.</b> A periferia cresceu mais rápido que a revisão.</li>
+    <li><b>Licença aberta, governança de empresas.</b> Um comitê decide; duas pessoas fazem o merge.</li>
+    <li><b>A distribuição veio antes da qualidade.</b> O projeto aponta isso como o problema em aberto.</li>
+  </ol>
+  <div class="split">
+    <div class="card ember-edge">
+      <h3>Onde vemos espaço</h3>
+      <ul class="facts" style="margin: 0">
+        <li class="good">Medir qualidade de ambiente (RFC 008)</li>
+        <li class="good">Testes que subam contêineres</li>
+        <li class="good">Documentação e correções pequenas</li>
+      </ul>
+    </div>
+    <div class="divider">·</div>
+    <div class="card">
+      <h3>Próximas entregas</h3>
+      <ul class="facts" style="margin: 0">
+        <li>25/09 — instalação e ambiente de testes</li>
+        <li>02/10 — bugs e propostas de melhoria</li>
+        <li>16/10 — definição do projeto</li>
+      </ul>
+    </div>
+  </div>
+  <div class="p2-thanks">Obrigado! <span>Perguntas?</span></div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="deck.js"></script>
+<script src="part-2.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 3,
+    hash: true,
+    center: false,
+    controls: false,
+    progress: false,
+    // Current slide number only, without the total.
+    slideNumber: "c",
+    transition: "fade",
+    transitionSpeed: "fast",
+    backgroundTransition: "fade",
+    pdfMaxPagesPerSlide: 1,
+    plugins: [RevealHighlight],
+  })
+    .then(() => document.fonts.ready)
+    .then(() => Deck.render(document));
+</script>
+</body>
+</html>

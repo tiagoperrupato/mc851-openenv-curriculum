@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum learning no OpenEnv: resultados finais</title>
+<!--
+  Final meeting deck (2026-12-04).
+  - On-screen text is Portuguese; markup, classes and comments are English.
+  - theme.css and deck.js are unchanged copies of deliverables/overview-video/;
+    new styles live in meeting.css.
+  - Slides 1-6 are the talk; A1-A5 are shown only if asked.
+  - Present from disk in Chrome's own full screen (View > Enter Full Screen).
+    Every external link opens in a new tab.
+-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="meeting.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 · Cover -->
+<section class="cover m-cover">
+  <div>
+    <div class="eyebrow">MC851-A · Projeto em Computação I · 2s2026</div>
+    <h1>Curriculum learning no OpenEnv</h1>
+    <div class="title-sub">Resultados finais · RFC 013</div>
+    <div class="people"><b>Tiago Perrupato</b> e <b>Matheus Scatolin</b><span class="affil">Instituto de Computação · UNICAMP · 04/12/2026</span></div>
+    <a class="org-pill" href="https://github.com/openenv/OpenEnv" target="_blank" rel="noopener"><img src="assets/brand/openenv-avatar.webp" alt="Logo do OpenEnv">github.com/openenv/OpenEnv</a>
+  </div>
+  <div class="hero"><div data-cube="200"></div></div>
+</section>
+
+<!-- 2 · Where we got -->
+<section>
+  <div class="m-top">
+    <div class="eyebrow">Visão geral</div>
+    <div class="m-links">
+      <a class="m-live" href="https://github.com/openenv/OpenEnv/pulls?q=is%3Apr+%28author%3Atiagoperrupato+OR+author%3AMatheus-F-Scatolin%29" target="_blank" rel="noopener"><b>Ao vivo</b>os nossos 7 PRs</a>
+    </div>
+  </div>
+  <h2>Até onde chegamos</h2>
+  <p class="m-lead">Nenhum passo do RFC 013 está no OpenEnv: o RFC espera revisão de mantenedor desde 27/09, e API nova no core só entra com RFC aceito.</p>
+  <div class="m-overview">
+    <div class="m-steps">
+      <div class="m-step"><span class="k ok">✓</span><span class="t">Correções de sementes e textos</span><span class="tags"><span class="m-st sm merged">#1252 #1253 #1444</span></span></div>
+      <div class="m-step"><span class="k">1</span><span class="t">O RFC 013</span><span class="tags"><span class="m-st sm review">#1256</span></span></div>
+      <div class="m-step"><span class="k">2</span><span class="t"><code>TaskAPIClient</code></span><span class="tags"><span class="m-st sm fork">fork</span></span></div>
+      <div class="m-step"><span class="k">3</span><span class="t">Task API nos ambientes</span><span class="tags"><span class="m-st sm review">#1708 #1709</span><span class="m-st sm fork">fábrica de sessão</span></span></div>
+      <div class="m-step"><span class="k">4</span><span class="t">Amostradores de tarefas</span><span class="tags"><span class="m-st sm fork">fork</span></span></div>
+      <div class="m-step"><span class="k">5</span><span class="t">Avaliação: <code>EnvEvalHarness</code></span><span class="tags"><span class="m-st sm review">#1710 rascunho</span><span class="m-st sm fork">o resto</span></span></div>
+      <div class="m-step"><span class="k">6</span><span class="t"><code>EvalSchedule</code> e exemplo de treino</span><span class="tags"><span class="m-st sm fork">fork</span></span></div>
+      <div class="m-step"><span class="k">exp</span><span class="t">Experimento de referência</span><span class="tags"><span class="m-st sm fork">rfc-013-trial</span></span></div>
+    </div>
+    <div class="m-counts">
+      <div class="c merged"><span class="num">3</span><span class="lbl">PRs incorporados e publicados</span></div>
+      <div class="c review"><span class="num">4</span><span class="lbl">PRs em revisão (1 rascunho)</span></div>
+      <div class="c fork"><span class="num">16</span><span class="lbl">ramos só no fork, sem PR</span></div>
+    </div>
+  </div>
+  <div class="m-compare">
+    <span class="h">Prometido em 12/10</span><span>6 passos, cada um com PR</span><span>3 métodos × 3 sementes</span>
+    <span class="h">Entregue</span><span>6 passos prontos; <b>3 com PR</b></span><span><b>2 métodos × 5 sementes</b></span>
+  </div>
+  <div class="footnote">Fonte: GitHub (openenv/OpenEnv e a descrição do #1256), consultado em 29/11/2026</div>
+</section>
+
+<!-- 3 · The result -->
+<section>
+  <div class="m-top">
+    <div class="eyebrow">Experimento de referência</div>
+    <div class="m-links">
+      <a class="m-live" href="https://github.com/Matheus-F-Scatolin/OpenEnv/tree/rfc-013-trial" target="_blank" rel="noopener"><b>Ao vivo</b>os dados e a reconstrução</a>
+    </div>
+  </div>
+  <h2>O currículo ganha por tokens e por episódios</h2>
+<!-- BEGIN mean curves: python3 -I tools/meeting_curves.py -->
+<div class="m-curves">
+<figure class="m-curve"><figcaption><h4>Mesmos tokens</h4><span class="num ember">+8,2</span><span class="unit">pontos</span></figcaption>
+<svg viewBox="0 0 800 640" role="img" aria-label="Acerto médio das 5 sementes contra tokens gerados">
+<rect class="band" x="551.6" y="24" width="116.4" height="542"/>
+<text class="band-t" x="609.8" y="550">janela medida</text>
+<line class="grid" x1="86" x2="668" y1="566.0" y2="566.0"/>
+<text class="yt" x="72" y="574.0">40%</text>
+<line class="grid" x1="86" x2="668" y1="457.6" y2="457.6"/>
+<text class="yt" x="72" y="465.6">50%</text>
+<line class="grid" x1="86" x2="668" y1="349.2" y2="349.2"/>
+<text class="yt" x="72" y="357.2">60%</text>
+<line class="grid" x1="86" x2="668" y1="240.8" y2="240.8"/>
+<text class="yt" x="72" y="248.8">70%</text>
+<line class="grid" x1="86" x2="668" y1="132.4" y2="132.4"/>
+<text class="yt" x="72" y="140.4">80%</text>
+<line class="grid" x1="86" x2="668" y1="24.0" y2="24.0"/>
+<text class="yt" x="72" y="32.0">90%</text>
+<line class="axis" x1="86" x2="668" y1="566" y2="566"/>
+<text class="xt" x="86.0" y="600">0</text>
+<text class="xt" x="202.4" y="600">1</text>
+<text class="xt" x="318.8" y="600">2</text>
+<text class="xt" x="435.2" y="600">3</text>
+<text class="xt" x="551.6" y="600">4</text>
+<text class="xt" x="668.0" y="600">5</text>
+<text class="xtitle" x="377.0" y="636">tokens gerados (milhões)</text>
+<polyline class="uniform" points="86.0,522.6 100.5,515.1 115.1,507.5 129.7,490.7 144.2,478.6 158.8,447.2 173.3,416.2 187.8,406.9 202.4,401.7 216.9,402.1 231.5,402.6 246.1,385.0 260.6,369.1 275.1,355.2 289.7,341.3 304.2,382.2 318.8,366.7 333.4,357.6 347.9,349.7 362.4,308.6 377.0,284.0 391.6,268.6 406.1,254.6 420.6,233.9 435.2,217.4 449.8,213.5 464.3,210.6 478.9,198.5 493.4,185.7 507.9,185.6 522.5,189.2 537.0,196.9 551.6,217.7 566.1,198.9 580.7,161.8 595.2,152.7 609.8,137.7 624.4,138.3 638.9,129.1 653.5,134.8 668.0,143.3"/>
+<polyline class="curriculum" points="86.0,522.6 100.5,504.4 115.1,486.1 129.7,471.2 144.2,446.3 158.8,424.7 173.3,402.3 187.8,369.4 202.4,338.4 216.9,319.1 231.5,294.3 246.1,282.3 260.6,255.6 275.1,238.0 289.7,216.3 304.2,203.0 318.8,193.4 333.4,180.9 347.9,169.1 362.4,154.3 377.0,138.1 391.6,137.2 406.1,129.2 420.6,125.9 435.2,114.8 449.8,126.6 464.3,105.1 478.9,101.9 493.4,99.4 507.9,95.2 522.5,83.7 537.0,83.6 551.6,80.7 566.1,78.3 580.7,67.0 595.2,73.8 609.8,76.1 624.4,65.6 638.9,56.5 653.5,61.0 668.0,63.3"/>
+<text class="end uniform-t" x="680" y="151.3">uniforme</text>
+<text class="end curriculum-t" x="680" y="71.3">currículo</text>
+</svg>
+</figure>
+<figure class="m-curve"><figcaption><h4>Mesmos episódios</h4><span class="num ember">+7,2</span><span class="unit">pontos</span></figcaption>
+<svg viewBox="0 0 800 640" role="img" aria-label="Acerto médio das 5 sementes contra episódios de treino">
+<rect class="band" x="169.1" y="24" width="498.9" height="542"/>
+<text class="band-t" x="418.6" y="550">janela medida</text>
+<line class="grid" x1="86" x2="668" y1="566.0" y2="566.0"/>
+<text class="yt" x="72" y="574.0">40%</text>
+<line class="grid" x1="86" x2="668" y1="457.6" y2="457.6"/>
+<text class="yt" x="72" y="465.6">50%</text>
+<line class="grid" x1="86" x2="668" y1="349.2" y2="349.2"/>
+<text class="yt" x="72" y="357.2">60%</text>
+<line class="grid" x1="86" x2="668" y1="240.8" y2="240.8"/>
+<text class="yt" x="72" y="248.8">70%</text>
+<line class="grid" x1="86" x2="668" y1="132.4" y2="132.4"/>
+<text class="yt" x="72" y="140.4">80%</text>
+<line class="grid" x1="86" x2="668" y1="24.0" y2="24.0"/>
+<text class="yt" x="72" y="32.0">90%</text>
+<line class="axis" x1="86" x2="668" y1="566" y2="566"/>
+<text class="xt" x="86.0" y="600">0</text>
+<text class="xt" x="215.9" y="600">10</text>
+<text class="xt" x="345.8" y="600">20</text>
+<text class="xt" x="475.7" y="600">30</text>
+<text class="xt" x="605.6" y="600">40</text>
+<text class="xtitle" x="377.0" y="636">episódios de treino (mil)</text>
+<polyline class="uniform" points="86.0,522.6 106.8,517.2 127.6,509.2 148.4,494.7 169.1,483.6 189.9,471.3 210.7,454.8 231.5,439.8 252.3,425.4 273.1,421.4 293.9,423.4 314.6,418.8 335.4,401.0 356.2,391.3 377.0,385.2 397.8,378.2 418.6,424.3 439.4,395.8 460.1,360.4 480.9,317.4 501.7,279.6 522.5,269.8 543.3,265.7 564.1,265.8 584.9,253.3 605.6,253.9 626.4,258.6 647.2,240.0 668.0,211.5"/>
+<polyline class="curriculum" points="86.0,522.6 106.8,507.9 127.6,493.2 148.4,482.7 169.1,471.2 189.9,450.0 210.7,437.9 231.5,422.6 252.3,401.2 273.1,378.1 293.9,356.6 314.6,341.8 335.4,325.6 356.2,292.0 377.0,267.6 397.8,253.1 418.6,240.0 439.4,210.8 460.1,190.8 480.9,188.7 501.7,193.4 522.5,176.9 543.3,164.7 564.1,166.9 584.9,183.3 605.6,144.6 626.4,133.5 647.2,123.5 668.0,120.5"/>
+<text class="end uniform-t" x="680" y="219.5">uniforme</text>
+<text class="end curriculum-t" x="680" y="128.5">currículo</text>
+</svg>
+</figure>
+</div>
+<!-- END mean curves -->
+  <p class="m-curves-note">Acerto na prova fixa, níveis 2 a 9 · média das 5 sementes · o currículo ficou à frente em cada semente, nas duas medidas</p>
+</section>
+
+<!-- 4 · What changed in the RFC -->
+<section>
+  <div class="m-top">
+    <div class="eyebrow">A proposta</div>
+    <div class="m-links">
+      <a class="m-live" href="https://github.com/openenv/OpenEnv/pull/1256#pullrequestreview-5564349777" target="_blank" rel="noopener"><b>Ao vivo</b>a revisão</a>
+      <a class="m-live" href="https://github.com/openenv/OpenEnv/pull/1256#pullrequestreview-5616404306" target="_blank" rel="noopener">a aprovação</a>
+      <a class="m-live" href="https://github.com/openenv/OpenEnv/pull/1256#issuecomment-6905791203" target="_blank" rel="noopener">os resultados</a>
+    </div>
+  </div>
+  <h2>O que mudou no RFC</h2>
+  <div class="cols-3 m-cards" style="margin-top: 26px">
+    <div class="card ember-edge">
+      <h3 class="m-why">O custo saiu do peso<span class="m-info" tabindex="0" aria-label="Por que o custo saiu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5"/><path d="M12 8h.01"/></svg><span class="m-tip" role="tooltip"><b>Por que saiu.</b> Na fórmula original, dividir pelo custo dava peso alto aos níveis fáceis, de respostas curtas: o nível 0 recebeu 14–22% dos episódios. A forma corrigida resolve isso, mas empata com o peso sem custo. Sem ganho, ficou a regra mais simples, como o revisor pediu em 18/10.</span></span></h3>
+      <div class="m-formula">
+        <span class="k">antes</span><code class="old">sinal ÷ custo</code>
+        <span class="k">agora</span><code class="new">sinal + ε</code>
+      </div>
+      <div class="m-plot">
+<svg role="img" aria-label="Acerto médio das 3 sementes do trial contra tokens gerados, com e sem custo no peso" viewBox="0 0 480 300">
+<rect class="band" x="317.6" y="12" width="66.4" height="244"/>
+<line class="grid" x1="52" x2="384" y1="256.0" y2="256.0"/>
+<text class="yt" x="44" y="262.0">40%</text>
+<line class="grid" x1="52" x2="384" y1="195.0" y2="195.0"/>
+<text class="yt" x="44" y="201.0">50%</text>
+<line class="grid" x1="52" x2="384" y1="134.0" y2="134.0"/>
+<text class="yt" x="44" y="140.0">60%</text>
+<line class="grid" x1="52" x2="384" y1="73.0" y2="73.0"/>
+<text class="yt" x="44" y="79.0">70%</text>
+<line class="grid" x1="52" x2="384" y1="12.0" y2="12.0"/>
+<text class="yt" x="44" y="18.0">80%</text>
+<line class="axis" x1="52" x2="384" y1="256" y2="256"/>
+<text class="xt" x="52.0" y="280">0</text>
+<text class="xt" x="118.4" y="280">1</text>
+<text class="xt" x="184.8" y="280">2</text>
+<text class="xt" x="251.2" y="280">3</text>
+<text class="xt" x="317.6" y="280">4</text>
+<text class="xt" x="384.0" y="280">5</text>
+<text class="xtitle" x="218.0" y="298">tokens gerados (milhões)</text>
+<polyline class="cor" points="52.0,182.8 68.6,154.7 85.2,142.3 101.8,117.1 118.4,122.8 135.0,110.4 151.6,102.3 168.2,100.7 184.8,93.6 201.4,87.8 218.0,86.0 234.6,84.1 251.2,73.9 267.8,71.9 284.4,71.0 301.0,71.0 317.6,59.6 334.2,60.7 350.8,58.0 367.4,52.4 384.0,48.6"/>
+<polyline class="fin" points="52.0,182.8 68.6,178.8 85.2,161.2 101.8,152.3 118.4,134.0 135.0,112.2 151.6,110.8 168.2,109.2 184.8,97.4 201.4,92.6 218.0,89.7 234.6,83.6 251.2,77.9 267.8,76.0 284.4,70.2 301.0,66.6 317.6,52.8 334.2,53.5 350.8,54.3 367.4,49.8 384.0,55.1"/>
+<text class="end fin-t" x="392" y="71.8">sem custo</text>
+<text class="end cor-t" x="392" y="45.8">com custo</text>
+</svg>
+      </div>
+      <p class="m-cap">Acerto na prova, média das 3 sementes do trial<br>O custo continua medido, nos registros e nos relatórios</p>
+    </div>
+    <div class="card">
+      <h3>Sem nota não é zero</h3>
+      <div class="m-none"><code>reward = None</code></div>
+      <ul class="m-checks">
+        <li class="yes">conta como episódio</li>
+        <li class="yes">conta no custo</li>
+        <li class="no">entra nas estimativas de recompensa</li>
+      </ul>
+      <p class="m-cap">O RFC 014 segue esta regra e depende do aceite do 013</p>
+    </div>
+    <div class="card">
+      <h3>Quem revisou</h3>
+      <div class="m-review">
+        <span class="m-st review">18/10 · mudanças pedidas</span><span class="arrow">↓</span><span class="m-st merged">22/10 · aprovado</span>
+      </div>
+      <p class="m-cap">rycerzes, contribuidor (autor do RFC 006)</p>
+      <div class="m-zero"><span class="num">0</span><span class="lbl">revisões de mantenedor</span></div>
+    </div>
+  </div>
+  <div class="footnote">Fonte: GitHub, revisões do #1256 e RFC 014 (#1508)</div>
+</section>
+
+<!-- 5 · Upstream, with names and dates -->
+<section>
+  <div class="m-top">
+    <div class="eyebrow">Upstream</div>
+    <div class="m-links">
+      <a class="m-live" href="https://github.com/openenv/OpenEnv/pull/1444/commits/2ba8854a66708c6217079c00d335abc0b021c1d1" target="_blank" rel="noopener"><b>Ao vivo</b>#1444</a>
+      <a class="m-live" href="https://github.com/openenv/OpenEnv/blob/37469738b4e77453ff4e95c7bf9b41a27c587de7/docs/plans/rfc008-validation-completion.md#L273-L287" target="_blank" rel="noopener">item 9 do plano</a>
+      <a class="m-live" href="https://github.com/openenv/OpenEnv/issues/1445" target="_blank" rel="noopener">#1445</a>
+    </div>
+  </div>
+  <h2>Passo a passo no OpenEnv</h2>
+  <ol class="timeline m-timeline" style="margin-top: 22px">
+    <li><span class="when">27/09</span><span class="what">RFC 013 aberto (#1256)<span class="m-who m">Matheus</span></span></li>
+    <li class="key"><span class="when">13/10</span><span class="what">#1252 e #1253 incorporados → v0.9.0<span class="m-who m">Matheus</span><span class="m-who">merge: sergiopaniego · mantenedor</span></span></li>
+    <li><span class="when">16/10</span><span class="what">#1443 e #1444<span class="m-who t">Tiago</span> · #1445<span class="m-who m">Matheus</span></span></li>
+    <li><span class="when">18 a 22/10</span><span class="what">Revisão do RFC: mudanças → aprovação<span class="m-who">rycerzes · contribuidor</span></span></li>
+    <li class="key"><span class="when">19/10</span><span class="what">#1444 com um commit do mantenedor, incorporado → v0.10.0<span class="m-who t">Tiago</span><span class="m-who">merge: burtenshaw · mantenedor</span></span></li>
+    <li><span class="when">27 e 28/10</span><span class="what">#1445 fechado em triagem · RFC 014 cita o RFC 013</span></li>
+    <li><span class="when">9 e 10/11</span><span class="what">As 10 execuções do experimento de referência<span class="m-who m">Matheus</span></span></li>
+    <li><span class="when">10/11</span><span class="what">Plano dos mantenedores sugere o harness do RFC 013</span></li>
+    <li><span class="when">16/11</span><span class="what">Resultados no #1256 e no <code>rfc-013-trial</code><span class="m-who t">Tiago</span></span></li>
+    <li><span class="when">23/11</span><span class="what">#1708, #1709 e #1710 (rascunho)<span class="m-who t">Tiago</span></span></li>
+  </ol>
+  <div class="footnote">Fontes: GitHub (openenv/OpenEnv), consultado em 29/11/2026 · git log do OpenEnv, commit 04ace6d3 de 10/11</div>
+</section>
+
+<!-- 6 · Difficulties and what is left -->
+<section>
+  <div class="eyebrow">Dificuldades e o que falta</div>
+  <h2>O que pesou, e o que falta</h2>
+  <div class="m-two" style="margin-top: 34px">
+    <div class="card">
+      <h3>Dificuldades</h3>
+      <ul class="facts" style="margin: 0">
+        <li class="bad">Nenhuma revisão de mantenedor; #1445 fechado sem resposta</li>
+        <li class="bad">Uma máquina de 24 GB para todas as execuções</li>
+        <li class="bad">Upstream em movimento: centenas de commits, FastMCP 4</li>
+        <li class="bad">Regras escritas antes, mas privadas até os resultados</li>
+        <li class="bad">Tarefa limitada: nota quase sempre 0 ou 1</li>
+      </ul>
+    </div>
+    <div class="card ember-edge">
+      <h3>O que falta</h3>
+      <ul class="facts" style="margin: 0">
+        <li>Revisão e merge: #1256, #1708, #1709, #1710</li>
+        <li>Passos 2, 4, 6 e o resto do 5: depois do RFC aceito</li>
+        <li>Nunca rodou: <code>GRPOTrainer</code> real, vLLM</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     Backup slides A1-A5: shown only if asked
+     ====================================================================== -->
+
+<!-- A1 · Predicted against measured -->
+<section class="m-backup">
+  <div class="eyebrow">Apoio · A1</div>
+  <h2>Previsto × medido, completo</h2>
+  <table class="m-table" style="margin-top: 26px">
+    <thead><tr><th>Pergunta</th><th>Previsão (antes de rodar)</th><th>Medido</th><th>Pela regra escrita antes</th></tr></thead>
+    <tbody>
+      <tr><td>Respostas do currículo mais longas no passo 30, por 20 tokens ou mais</td><td class="num">3 de 4 sementes</td><td class="num">1 de 4</td><td>Sobretudo um acaso da semente 0</td></tr>
+      <tr><td>Currículo − uniforme, por token, sementes 1 e 2</td><td class="num">−5</td><td class="num">+11,9</td><td>Melhor</td></tr>
+      <tr><td>Currículo − uniforme, por episódio, sementes 1 e 2</td><td class="num">+1</td><td class="num">+4,1</td><td>Melhor (+7,0 lendo cada par até onde os dois chegaram)</td></tr>
+      <tr><td>Fatia do nível mais fácil, passos 51 a 100, três fórmulas de custo</td><td class="num">20% / 17% / 7%</td><td class="num">28,5% / 21,2% / 6,5%</td><td>—</td></tr>
+      <tr><td>Peso por custo (fórmula do RFC) − uniforme, por token, sementes 1 e 2</td><td class="num">−1</td><td class="num">−0,2</td><td>Pelo menos tão bom; uma das duas execuções degenerou</td></tr>
+      <tr class="hi"><td>Referência: currículo − uniforme, sementes 5 a 9</td><td class="num">+5 / +4, 4 de 5</td><td class="num">+8,2 / +7,2, 5 de 5</td><td>Melhor nas duas medidas; a proposta é sustentada</td></tr>
+    </tbody>
+  </table>
+  <p class="m-note">Os dois testes da referência não têm correção para comparações múltiplas, como escrito antes; com Bonferroni, só o teste por token (p = 0,023) fica abaixo do limiar.</p>
+</section>
+
+<!-- A2 · Falls between evaluations -->
+<section class="m-backup">
+  <div class="eyebrow">Apoio · A2</div>
+  <h2>Quedas entre avaliações</h2>
+  <p class="sub" style="font-size: 26px">Quedas de 5 pontos ou mais entre duas avaliações seguidas, nos níveis 2 a 9. Leitura acrescentada depois dos resultados; não muda nenhum número.</p>
+  <table class="m-table">
+    <thead><tr><th>Método</th><th>Semente</th><th>Passos</th><th>Sucesso</th><th>Questões perdidas</th><th>Perdidas e cortadas no limite</th></tr></thead>
+    <tbody>
+      <tr><td>uniforme</td><td class="num">5</td><td class="num">600 → 658</td><td class="num">69,5% → 56,1%</td><td class="num">146</td><td class="num">141</td></tr>
+      <tr><td>uniforme</td><td class="num">6</td><td class="num">214 → 269</td><td class="num">62,6% → 54,9%</td><td class="num">86</td><td class="num">0</td></tr>
+      <tr><td>uniforme</td><td class="num">6</td><td class="num">377 → 400</td><td class="num">61,3% → 35,4%</td><td class="num">216</td><td class="num">0</td></tr>
+      <tr><td>uniforme</td><td class="num">6</td><td class="num">806 → 860</td><td class="num">71,9% → 56,5%</td><td class="num">156</td><td class="num">0</td></tr>
+      <tr><td>uniforme</td><td class="num">7</td><td class="num">745 → 784</td><td class="num">75,4% → 68,3%</td><td class="num">98</td><td class="num">0</td></tr>
+      <tr class="hi"><td>currículo</td><td class="num">7</td><td class="num">568 → 600</td><td class="num">74,5% → 66,0%</td><td class="num">109</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <ul class="m-note">
+    <li>Fora a semente 5, cada resposta perdida escreve uma soma errada. Nenhuma execução degenerou (pior janela de respostas cortadas: 8,7%, contra 90% da regra).</li>
+    <li>Exercício hipotético, só descritivo: trocando cada queda de 10 pontos ou mais pela média das vizinhas, +7,8 por token e +6,7 por episódio; o currículo segue à frente em todas as sementes.</li>
+  </ul>
+</section>
+
+<!-- A3 · Tests -->
+<section class="m-backup">
+  <div class="eyebrow">Apoio · A3</div>
+  <h2>Testes</h2>
+  <table class="m-table" style="margin-top: 30px">
+    <thead><tr><th>Onde</th><th>No ramo</th><th>No main, sem o PR</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr><td>#1708 · Task API no <code>finqa_env</code></td><td class="num">109 passam, 16 pulados</td><td class="num">97 passam, 16 pulados</td><td>Os 16 precisam dos dados do FinQA, que o CI não baixa</td></tr>
+      <tr><td>#1709 · Task API no <code>reasoning_gym_env</code></td><td class="num">69 passam</td><td class="num">30 passam</td><td>O CI não instala <code>reasoning_gym</code> e pula o arquivo, como já faz no main</td></tr>
+      <tr><td>#1710 · <code>EnvEvalHarness</code></td><td class="num">174 passam</td><td class="num">59 passam</td><td>115 testes novos, sem rede, modelo ou servidor</td></tr>
+      <tr><td>Amostradores, avaliação, treinador e análise do experimento</td><td class="num">487 passam</td><td class="num">—</td><td>Rodado em 29/11/2026, sem GPU</td></tr>
+    </tbody>
+  </table>
+  <p class="m-note">O treinador novo repete o piloto passo a passo: 370 de 370 passos (uniforme) e 158 de 158 (currículo).</p>
+</section>
+
+<!-- A4 · Each seed, per token -->
+<section class="m-backup">
+  <div class="eyebrow">Apoio · A4</div>
+  <h2>Cada semente, por token</h2>
+  <p class="sub" style="font-size: 26px">Sucesso nos níveis 2 a 9 contra os tokens gerados no treino. Azul: uniforme; laranja: currículo.</p>
+  <figure style="margin-top: 40px"><div class="board"><img src="assets/figures/success-per-token.png" alt="Cinco gráficos, um por semente: sucesso nos níveis 2 a 9 contra tokens gerados, uniforme em azul e currículo em laranja"></div></figure>
+</section>
+
+<!-- A5 · The trial -->
+<section class="m-backup">
+  <div class="eyebrow">Apoio · A5</div>
+  <h2>O trial (outubro)</h2>
+  <p class="sub" style="font-size: 26px">Currículo − uniforme, em pontos. A semente 0 é o piloto: aparece ao lado, nunca na média.</p>
+  <table class="m-table">
+    <thead><tr><th></th><th>Semente 0 (piloto)</th><th>Semente 1</th><th>Semente 2</th><th>Semente 3</th></tr></thead>
+    <tbody>
+      <tr><td>Por token gerado</td><td class="num">−7,7</td><td class="num">+5,5</td><td class="num">+18,3</td><td class="num">+14,4</td></tr>
+      <tr><td>Por episódio</td><td class="num">+2,3</td><td class="num">+4,3</td><td class="num">+9,7 (+3,9 pela regra)</td><td class="num">+6,5</td></tr>
+      <tr><td>Peso por custo, fórmula original − currículo, por token</td><td class="num">—</td><td class="num">−4,3</td><td class="num">−19,9</td><td class="num">−16,2</td></tr>
+      <tr><td>Peso por custo, forma corrigida − currículo, por token</td><td class="num">—</td><td class="num">+0,1</td><td class="num">−3,1</td><td class="num">+1,6</td></tr>
+    </tbody>
+  </table>
+  <p class="m-note">O −19,9 é da execução da semente 2 com a fórmula original, que degenerou (respostas repetidas até o limite de tamanho). O resultado do piloto (o uniforme à frente por token) não se repetiu: o currículo ficou à frente em todas as sementes novas, nas duas medidas. Três sementes mostram um padrão, não um teste.</p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="deck.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 3,
+    hash: true,
+    center: false,
+    controls: false,
+    progress: false,
+    slideNumber: "c",
+    transition: "fade",
+    transitionSpeed: "fast",
+    backgroundTransition: "fade",
+    pdfMaxPagesPerSlide: 1,
+    pdfSeparateFragments: false,
+  })
+    .then(() => document.fonts.ready)
+    .then(() => Deck.render(document));
+</script>
+</body>
+</html>

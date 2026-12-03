@@ -1,0 +1,93 @@
+{
+  "fetched_at": "2026-09-15T03:04:11+00:00",
+  "upstream": {
+    "requested": "huggingface/OpenEnv",
+    "full_name": "huggingface/OpenEnv",
+    "html_url": "https://github.com/huggingface/OpenEnv",
+    "stars": 2579,
+    "forks": 447,
+    "open_issues_and_prs": 110,
+    "license_spdx": "BSD-3-Clause",
+    "language": "Python",
+    "created_at": "2025-10-01T16:13:38Z",
+    "pushed_at": "2026-09-12T06:33:57Z",
+    "default_branch": "main",
+    "archived": false,
+    "latest_release": {
+      "tag": "v0.4.2",
+      "published_at": "2026-09-09T08:39:24Z"
+    }
+  },
+  "candidates": [
+    {
+      "requested": "earendil-works/pi",
+      "full_name": "earendil-works/pi",
+      "html_url": "https://github.com/earendil-works/pi",
+      "stars": 105163,
+      "forks": 13216,
+      "open_issues_and_prs": 216,
+      "license_spdx": "MIT",
+      "language": "TypeScript",
+      "created_at": "2025-08-09T14:03:50Z",
+      "pushed_at": "2026-09-14T22:00:05Z",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested": "OpenHands/OpenHands",
+      "full_name": "OpenHands/OpenHands",
+      "html_url": "https://github.com/OpenHands/OpenHands",
+      "stars": 87933,
+      "forks": 11526,
+      "open_issues_and_prs": 789,
+      "license_spdx": "MIT",
+      "language": "TypeScript",
+      "created_at": "2024-03-13T03:33:31Z",
+      "pushed_at": "2026-09-15T01:12:48Z",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested": "OpenHands/software-agent-sdk",
+      "full_name": "OpenHands/software-agent-sdk",
+      "html_url": "https://github.com/OpenHands/software-agent-sdk",
+      "stars": 1113,
+      "forks": 524,
+      "open_issues_and_prs": 543,
+      "license_spdx": "MIT",
+      "language": "Python",
+      "created_at": "2025-08-23T20:34:39Z",
+      "pushed_at": "2026-09-15T02:56:13Z",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested": "Edge0-AI/Edge0",
+      "full_name": "Edge0-AI/Edge0",
+      "html_url": "https://github.com/Edge0-AI/Edge0",
+      "stars": 1710,
+      "forks": 140,
+      "open_issues_and_prs": 15,
+      "license_spdx": "Apache-2.0",
+      "language": "Python",
+      "created_at": "2026-09-08T13:41:47Z",
+      "pushed_at": "2026-09-14T15:26:03Z",
+      "default_branch": "main",
+      "archived": false
+    },
+    {
+      "requested": "browser-use/browser-use",
+      "full_name": "browser-use/browser-use",
+      "html_url": "https://github.com/browser-use/browser-use",
+      "stars": 114640,
+      "forks": 12597,
+      "open_issues_and_prs": 413,
+      "license_spdx": "MIT",
+      "language": "Python",
+      "created_at": "2024-10-31T16:00:56Z",
+      "pushed_at": "2026-09-15T01:14:00Z",
+      "default_branch": "main",
+      "archived": false
+    }
+  ]
+}

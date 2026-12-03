@@ -1,0 +1,671 @@
+/* ==========================================================================
+   OpenEnv overview deck: theme
+   --------------------------------------------------------------------------
+   Shared by the decks of overview-video, final-video and final-meeting;
+   each deck adds its own classes in separate files.
+
+   Look: dark ground with the ember glow of the OpenEnv Hub avatar, Hugging
+   Face docs typography (Source Sans 3 + IBM Plex Mono), hand-drawn pastel
+   diagrams on light "boards" like the project's own figures.
+   Colors sampled from assets/brand/openenv-avatar.webp and
+   assets/figures/ecosystem-diagram.png (see assets/CREDITS.md).
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --bg: #0b0d12;
+  --bg-warm: #140c0b;
+  --panel: #12151c;
+  --panel-2: #181c25;
+  --line: #262b37;
+  --line-strong: #363c4a;
+
+  /* text */
+  --text: #f3f4f6;
+  --muted: #a3abb9;
+  --dim: #6b7383;
+
+  /* accent: flame of the OpenEnv avatar */
+  --ember: #ff4a11;
+  --ember-soft: #ff7a45;
+  --ember-deep: #b8360c;
+  --ember-glow: rgba(255, 74, 17, 0.16);
+  --ember-dark: #541e19;
+
+  /* Hugging Face yellow: only when referring to the Hub */
+  --hub: #ffd21e;
+
+  /* diagram pastels + inks (Excalidraw-like palette of the official diagram) */
+  --paper: #fbfaf6;
+  --ink: #1e1e1e;
+  --d-blue: #a8d0f8;   --d-blue-ink: #3f7fd6;
+  --d-violet: #c8c0f8; --d-violet-ink: #6c56d0;
+  --d-orange: #f8d8a8; --d-orange-ink: #d9861a;
+  --d-mint: #c8f8e8;   --d-mint-ink: #3aa55a;
+  --d-yellow: #fff1b8; --d-yellow-ink: #c89b00;
+  --d-red: #ffd0c2;    --d-red-ink: #e0400f;
+
+  /* type */
+  --sans: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hand: "Kalam", "Comic Neue", "Segoe Print", cursive;
+
+  /* layout */
+  --pad-x: 120px;
+  --pad-top: 92px;
+  --radius: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+html, body { background: var(--bg); }
+
+.reveal-viewport {
+  background:
+    radial-gradient(900px 700px at 92% 4%, var(--ember-glow), transparent 70%),
+    radial-gradient(700px 600px at -5% 105%, rgba(84, 30, 25, 0.35), transparent 70%),
+    var(--bg);
+}
+
+.reveal {
+  font-family: var(--sans);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  padding: var(--pad-top) var(--pad-x) 110px;
+  line-height: 1.3;
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--sans);
+  color: var(--text);
+  text-transform: none;
+  text-shadow: none;
+  margin: 0;
+}
+
+.reveal h1 { font-size: 168px; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+.reveal h2 { font-size: 78px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.04; margin-bottom: 18px; }
+.reveal h3 { font-size: 40px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 12px; }
+.reveal h4 { font-size: 26px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 10px; }
+
+.reveal p { margin: 0 0 18px; }
+.reveal strong, .reveal b { font-weight: 600; color: var(--text); }
+.reveal em { font-style: italic; }
+.reveal a { color: var(--ember-soft); text-decoration: none; }
+.reveal ul, .reveal ol { margin: 0; }
+
+.reveal code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.05em 0.35em;
+}
+
+.reveal img { margin: 0; max-width: 100%; }
+
+/* utilities */
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.ember { color: var(--ember); }
+.mono { font-family: var(--mono); }
+.hand { font-family: var(--hand); }
+.nowrap { white-space: nowrap; }
+.small { font-size: 26px; }
+.tiny { font-size: 21px; }
+
+.sub { font-size: 36px; color: var(--muted); max-width: 1500px; margin: 0 0 36px; line-height: 1.3; }
+.lead { font-size: 44px; line-height: 1.3; max-width: 1400px; }
+
+.row { display: flex; gap: 48px; align-items: flex-start; }
+.row.center { align-items: center; }
+.grow { flex: 1 1 0; min-width: 0; }
+.stack > * + * { margin-top: 24px; }
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+/* --------------------------------------------------------------------------
+   Eyebrow (PDD topic) and footnote (source + date)
+   -------------------------------------------------------------------------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 26px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  flex: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23ff4a11' stroke-width='2' stroke-linejoin='round'><path d='M16 3 28 10v12L16 29 4 22V10z'/><path d='M4 10l12 7 12-7M16 17v12'/></svg>") center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 74, 17, 0.6));
+}
+
+.footnote {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 40px;
+  font-family: var(--mono);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+/* --------------------------------------------------------------------------
+   Cover
+   -------------------------------------------------------------------------- */
+
+.cover {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+}
+
+.cover .eyebrow { color: var(--muted); }
+.cover .eyebrow::before { filter: none; opacity: 0.8; }
+.cover h1 { margin-bottom: 18px; }
+.cover .title-sub { font-size: 56px; font-weight: 400; color: var(--muted); letter-spacing: -0.01em; margin-bottom: 42px; }
+.cover .tagline { font-size: 38px; max-width: 900px; line-height: 1.3; margin-bottom: 64px; }
+.cover .tagline b { color: var(--ember-soft); font-weight: 600; }
+.cover .people { font-size: 34px; }
+.cover .people .affil { display: block; margin-top: 6px; font-family: var(--mono); font-size: 22px; color: var(--dim); }
+
+.cover .hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 820px;
+}
+
+.cover .hero::before {
+  content: "";
+  position: absolute;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 74, 17, 0.28) 0%, rgba(84, 30, 25, 0.25) 42%, transparent 70%);
+}
+
+.cover .hero svg { position: relative; width: 560px; height: 560px; overflow: visible; }
+
+.org-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+  padding: 12px 26px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(18, 21, 28, 0.7);
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.org-pill img { width: 56px; height: 56px; border-radius: 14px; }
+
+/* --------------------------------------------------------------------------
+   Badges (Hugging Face org card / shields style) and stats
+   -------------------------------------------------------------------------- */
+
+.badges { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.badge {
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 24px;
+  line-height: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.badge > * { padding: 11px 14px; font-style: normal; font-weight: 500; }
+.badge > :first-child { background: #3b4150; color: #e5e7eb; }
+.badge > :last-child { background: #0a7bc0; color: #fff; }
+.badge.ember > :last-child { background: var(--ember-deep); }
+.badge.hub > :last-child { background: #c9a100; color: #111; }
+.badge.violet > :last-child { background: #5b4bb7; }
+.badge.green > :last-child { background: #2f8a4a; }
+
+.stats { display: flex; gap: 64px; }
+
+.stat .num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 92px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.stat .num.ember { color: var(--ember); }
+.stat .label { display: block; margin-top: 12px; font-size: 26px; color: var(--muted); max-width: 360px; line-height: 1.25; }
+
+/* --------------------------------------------------------------------------
+   Cards: panel, board (light whiteboard for diagrams), terminal
+   -------------------------------------------------------------------------- */
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 34px 38px;
+}
+
+.card h3 { margin-bottom: 16px; }
+.card.ember-edge { border-color: rgba(255, 74, 17, 0.45); box-shadow: 0 0 0 1px rgba(255, 74, 17, 0.12), 0 20px 60px -30px rgba(255, 74, 17, 0.45); }
+
+.board {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.board img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.board svg { display: block; width: 100%; height: auto; }
+
+figure { margin: 0; }
+
+figcaption, .caption {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 19px;
+  color: var(--dim);
+  line-height: 1.35;
+}
+
+.board + figcaption { margin-top: 14px; }
+
+.term {
+  background: #0e1016;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #151822;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--dim);
+}
+
+.term-bar i { width: 13px; height: 13px; border-radius: 50%; background: #3a3f4b; }
+.term-bar i:first-child { background: var(--ember); }
+.term-bar span { margin-left: 10px; }
+
+.reveal .term pre {
+  margin: 0;
+  width: 100%;
+  box-shadow: none;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.reveal .term pre code {
+  display: block;
+  max-height: none;
+  padding: 22px 26px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term .out { color: var(--muted); }
+.term .prompt { color: var(--ember); }
+.term .ok { color: #7ee2a0; }
+
+/* highlight.js tokens tuned to the deck (overrides monokai where loaded) */
+.reveal .hljs { background: transparent; color: #e6e6e6; }
+.reveal .hljs-keyword, .reveal .hljs-built_in { color: #ff8a5c; }
+.reveal .hljs-string { color: #9ee6b4; }
+.reveal .hljs-number, .reveal .hljs-literal { color: #ffd166; }
+.reveal .hljs-comment { color: #6b7383; font-style: italic; }
+.reveal .hljs-title, .reveal .hljs-function { color: #9ecbff; }
+
+/* --------------------------------------------------------------------------
+   Split (comparison) and quote
+   -------------------------------------------------------------------------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  align-items: stretch;
+}
+
+.split > .divider {
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 56px;
+  color: var(--ember);
+}
+
+.facts { list-style: none; padding: 0; }
+.facts li { position: relative; padding-left: 40px; margin-bottom: 22px; font-size: 32px; line-height: 1.3; }
+.facts li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 14px; height: 14px; border: 2px solid var(--dim); transform: rotate(45deg); }
+.facts li.bad::before { border-color: var(--ember); }
+.facts li.good::before { border-color: #5fd08a; }
+
+.quote {
+  position: relative;
+  padding-left: 42px;
+  border-left: 4px solid var(--ember);
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.quote cite { display: block; margin-top: 14px; font-family: var(--mono); font-size: 20px; font-style: normal; color: var(--dim); }
+
+/* --------------------------------------------------------------------------
+   Funnel (project selection)
+   -------------------------------------------------------------------------- */
+
+.funnel { display: grid; gap: 14px; }
+
+.funnel .stage {
+  display: grid;
+  grid-template-columns: 70px 470px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.funnel .step { font-family: var(--mono); font-size: 26px; color: var(--ember); }
+.funnel .crit { font-size: 30px; font-weight: 600; line-height: 1.15; }
+.funnel .crit small { display: block; margin-top: 4px; font-size: 20px; font-weight: 400; color: var(--dim); font-family: var(--mono); }
+.funnel .result { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.funnel .why { font-size: 23px; color: var(--muted); line-height: 1.25; }
+
+.cand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  font-family: var(--mono);
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.cand small { font-size: 17px; color: var(--dim); }
+.cand.out { border-color: rgba(255, 74, 17, 0.55); color: var(--ember-soft); text-decoration: line-through; text-decoration-thickness: 2px; }
+.cand.win { border-color: var(--ember); background: rgba(255, 74, 17, 0.14); color: var(--text); box-shadow: 0 0 24px -6px rgba(255, 74, 17, 0.7); }
+.cand.close { border-style: dashed; }
+
+/* --------------------------------------------------------------------------
+   Options (candidates compared, one highlighted pick)
+   -------------------------------------------------------------------------- */
+
+.options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.option .name { font-size: 38px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted); }
+.option .what { font-size: 26px; line-height: 1.3; color: var(--dim); flex: 1; }
+.option .lic { font-family: var(--mono); font-size: 19px; color: var(--dim); }
+
+.option.pick {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  column-gap: 28px;
+  padding: 30px 34px;
+  border-color: var(--ember);
+  background: linear-gradient(90deg, rgba(255, 74, 17, 0.14), rgba(255, 74, 17, 0.03));
+  box-shadow: 0 0 40px -12px rgba(255, 74, 17, 0.6);
+}
+
+.option.pick .name { font-size: 52px; font-weight: 800; color: var(--text); }
+.option.pick .what { font-size: 30px; color: var(--text); }
+.option.pick .lic { color: var(--ember-soft); }
+
+.option .tag {
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111;
+  background: var(--ember);
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Timeline (vertical list with mono dates)
+   -------------------------------------------------------------------------- */
+
+.timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 199px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: linear-gradient(var(--line-strong), var(--line-strong) 40%, var(--ember-deep));
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  column-gap: 60px;
+  align-items: start;
+  padding: 9px 0;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 193px;
+  top: 21px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line-strong);
+}
+
+.timeline li.key::before { background: var(--ember); border-color: var(--ember); box-shadow: 0 0 14px rgba(255, 74, 17, 0.8); }
+.timeline li.past { opacity: 0.72; }
+.timeline .when { font-family: var(--mono); font-size: 24px; color: var(--ember-soft); text-align: right; padding-top: 3px; }
+.timeline li.past .when { color: var(--muted); }
+.timeline .what { font-size: 29px; line-height: 1.25; }
+.timeline .what small { display: block; font-size: 21px; color: var(--dim); font-family: var(--mono); margin-top: 2px; }
+
+/* --------------------------------------------------------------------------
+   Media: screenshots, mosaic of environments
+   -------------------------------------------------------------------------- */
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.95);
+}
+
+.mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+
+.mosaic figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mosaic img { display: block; width: 100%; height: 250px; object-fit: cover; }
+.mosaic figcaption { margin: 0; padding: 12px 16px 14px; font-size: 19px; color: var(--muted); }
+.mosaic figcaption b { display: block; color: var(--text); font-family: var(--sans); font-size: 24px; font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   Chips (pipelines, lists of names)
+   -------------------------------------------------------------------------- */
+
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.chip {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.chip.ember { border-color: rgba(255, 74, 17, 0.6); color: var(--ember-soft); }
+.chip.soft { background: transparent; color: var(--muted); }
+.chips .sep { font-family: var(--mono); font-size: 26px; color: var(--ember); }
+
+/* --------------------------------------------------------------------------
+   Bars (horizontal)
+   -------------------------------------------------------------------------- */
+
+.bars { display: grid; gap: 16px; }
+
+.bar {
+  display: grid;
+  grid-template-columns: 300px 1fr 130px;
+  align-items: center;
+  gap: 22px;
+  font-size: 26px;
+}
+
+.bar .track { height: 30px; border-radius: 8px; background: var(--panel-2); overflow: hidden; }
+.bar .fill { height: 100%; width: calc(var(--v, 0) * 1%); background: #4a5163; border-radius: 8px; }
+.bar.hi .fill { background: linear-gradient(90deg, var(--ember-deep), var(--ember)); }
+.bar .val { font-family: var(--mono); text-align: right; color: var(--muted); }
+.bar.hi .val { color: var(--text); }
+
+/* --------------------------------------------------------------------------
+   Charts and sketches (SVG drawn by deck.js)
+   -------------------------------------------------------------------------- */
+
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sketch { font-family: var(--hand); }
+
+/* --------------------------------------------------------------------------
+   Hook (closing line of a section) and placeholder (dashed box)
+   -------------------------------------------------------------------------- */
+
+.hook {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: 96px;
+  max-width: 900px;
+  padding: 22px 30px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255, 74, 17, 0.14), rgba(255, 74, 17, 0.04));
+  border: 1px solid rgba(255, 74, 17, 0.4);
+  font-size: 32px;
+  line-height: 1.3;
+}
+
+.hook::after { content: " →"; color: var(--ember); font-family: var(--mono); }
+
+.placeholder {
+  margin-top: 30px;
+  padding: 30px 36px;
+  border: 2px dashed rgba(255, 74, 17, 0.6);
+  border-radius: 18px;
+  background: rgba(255, 74, 17, 0.05);
+  font-family: var(--mono);
+  font-size: 24px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.placeholder b { color: var(--ember-soft); font-weight: 500; }
+
+/* --------------------------------------------------------------------------
+   Reveal chrome
+   -------------------------------------------------------------------------- */
+
+.reveal .slide-number {
+  right: 44px;
+  bottom: 34px;
+  left: auto;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--dim);
+}
+
+/* PDF export (?print-pdf): reveal's print styles reset section padding and
+   display, so restore the slide layout. */
+html.reveal-print .reveal .slides .pdf-page > section {
+  padding: var(--pad-top) var(--pad-x) 110px !important;
+}
+
+html.reveal-print .reveal .slides .pdf-page > section.cover {
+  display: grid !important;
+}
+
+html.reveal-print body,
+html.reveal-print .reveal .slides .pdf-page {
+  background:
+    radial-gradient(900px 700px at 92% 4%, var(--ember-glow), transparent 70%),
+    var(--bg);
+}
+
+@media print {
+  .reveal-viewport { background: var(--bg); }
+}
